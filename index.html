@@ -1967,7 +1967,13 @@
           document.getElementById('form-container').style.display = 'none';
           document.getElementById('success-view').classList.add('show');
         } else {
-          let errorMessage = result.message || 'حدث خطأ غير معروف';
+          const serverMessage = String(result.message || '');
+          const isCapacityError = /(?:capacity|limit.reached|full|quota|maximum|اكتمل العدد|اكتمال العدد|العدد مكتمل|الحد الأقصى|السعة|لا توجد أماكن|اكتملت المقاعد)/i.test(String(result.code || '') + ' ' + serverMessage);
+          // لا نظهر رسالة اكتمال العدد القادمة من الخدمة للطلبة.
+          // يظل قرار قبول التسجيل أو رفضه في الخادم دون تغيير.
+          const errorMessage = isCapacityError
+            ? 'تعذّر استقبال طلبات تسجيل جديدة حاليًا.'
+            : (serverMessage || 'حدث خطأ غير معروف');
           
           if (result.code === 'DUPLICATE_PHONE') {
             showFieldError('phone', 'رقم الهاتف مسجل مسبقاً');
