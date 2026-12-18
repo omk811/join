@@ -277,12 +277,14 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
         <label class="form-label" for="phone">
           <span class="label-icon" aria-hidden="true">📱</span>
           <span>رقم الهاتف</span>
-          <span class="optional-label">اختياري</span>
+          <span class="required" aria-hidden="true">*</span>
         </label>
-        <input type="tel" id="phone" name="phone" inputmode="numeric" pattern="[0-9]{8}"
-               minlength="8" maxlength="8" class="form-input ltr" dir="ltr"
-               placeholder="99123456" autocomplete="tel" aria-describedby="phone-hint phone-error">
-        <p class="input-hint plain" id="phone-hint">اختياري، وعند إدخاله يجب أن يتكون من 8 أرقام.</p>
+        <input type="tel" id="phone" name="phone" required inputmode="numeric" pattern="[0-9]{8}"
+               minlength="8" class="form-input ltr" dir="ltr"
+               title="رقم هاتف من 8 أرقام إنجليزية"
+               placeholder="99123456" autocomplete="tel"
+               aria-required="true" aria-describedby="phone-hint phone-error">
+        <p class="input-hint" id="phone-hint">رقم الهاتف <strong>إلزامي</strong>، واكتبه <strong>بأرقام إنجليزية</strong> (<span class="domain">0-9</span>) من 8 أرقام. إن كتبته بأرقام عربية فستُحوَّل تلقائيًا إلى أرقام إنجليزية.</p>
         <div id="phone-error" class="field-error" role="alert"></div>
       </div>
 
@@ -330,8 +332,9 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
           <span class="required" aria-hidden="true">*</span>
         </label>
         <input type="text" id="school" name="school" required minlength="3" maxlength="100" class="form-input"
-               placeholder="مثال: مدرسة سعد بن معاذ للتعليم الأساسي"
-               aria-required="true" aria-describedby="school-error">
+               placeholder="اكتب اسم مدرسة الطالب"
+               aria-required="true" aria-describedby="school-hint school-error">
+        <p class="input-hint" id="school-hint">⚠️ <strong>تنبيه:</strong> لا أستقبل طلبة مدرسة سعد بن معاذ التي أدرّس فيها، لأغراض شخصية ومهنية.</p>
         <div id="school-error" class="field-error" role="alert"></div>
       </div>
 
@@ -523,6 +526,32 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     return /^[0-9]{8}$/.test(phone);
   }
 
+  // تطبيع النص العربي للمقارنة: إزالة التشكيل والتطويل وتوحيد الهمزات والتاء المربوطة والألف المقصورة
+  function normalizeArabic(value) {
+    return String(value == null ? '' : value)
+      .replace(/[\u064B-\u065F\u0670]/g, '')
+      .replace(/\u0640/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/[^\u0600-\u06FF0-9]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  const EXCLUDED_SCHOOL_MESSAGE = 'لا أستقبل طلبة مدرسة سعد بن معاذ التي أدرّس فيها، لأغراض شخصية ومهنية';
+
+  function isExcludedSchool(school) {
+    const normalized = normalizeArabic(school);
+    const compact = normalized.replace(/\s/g, '');
+    return normalized.includes('سعد بن معاذ') ||
+           normalized.includes('سعد ابن معاذ') ||
+           compact.includes('سعدبنمعاذ') ||
+           compact.includes('سعدابنمعاذ');
+  }
+
   function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = String(text == null ? '' : text);
@@ -596,8 +625,10 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     }
 
     const phone = normalizeDigits(sanitizeInput(fieldValue('phone'))).replace(/[\s-]/g, '');
-    if (phone && !isValidPhone(phone)) {
-      fail('phone', 'يرجى إدخال رقم هاتف صحيح (8 أرقام)');
+    if (!phone) {
+      fail('phone', 'رقم الهاتف إلزامي، يرجى إدخاله بأرقام إنجليزية (8 أرقام)');
+    } else if (!isValidPhone(phone)) {
+      fail('phone', 'يرجى إدخال رقم هاتف صحيح من 8 أرقام إنجليزية (0-9) فقط');
     }
 
     if (!fieldValue('governorate')) {
@@ -611,6 +642,8 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     const school = sanitizeInput(fieldValue('school'));
     if (!school || school.length < 3) {
       fail('school', 'يرجى إدخال اسم المدرسة (3 أحرف على الأقل)');
+    } else if (isExcludedSchool(school)) {
+      fail('school', EXCLUDED_SCHOOL_MESSAGE);
     }
 
     if (firstInvalidId) {
@@ -677,6 +710,32 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       field.addEventListener('input', function() { hideFieldError(fieldId); });
       field.addEventListener('change', function() { hideFieldError(fieldId); });
     });
+  }
+
+  // تحويل أرقام الهاتف إلى أرقام إنجليزية أثناء الكتابة وحذف أي رموز أو حروف
+  function setupPhoneEnglishDigits() {
+    const phoneField = document.getElementById('phone');
+    if (!phoneField) return;
+    phoneField.addEventListener('input', function() {
+      const converted = normalizeDigits(phoneField.value).replace(/[^0-9]/g, '').slice(0, 8);
+      if (phoneField.value !== converted) {
+        phoneField.value = converted;
+      }
+    });
+  }
+
+  // تنبيه فوري قرب حقل المدرسة عند إدخال مدرسة سعد بن معاذ
+  function setupSchoolGuard() {
+    const schoolField = document.getElementById('school');
+    if (!schoolField) return;
+    function check() {
+      if (isExcludedSchool(schoolField.value)) {
+        showFieldError('school', EXCLUDED_SCHOOL_MESSAGE);
+      }
+    }
+    schoolField.addEventListener('input', check);
+    schoolField.addEventListener('change', check);
+    schoolField.addEventListener('blur', check);
   }
 
   // ============================================
@@ -1047,7 +1106,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       '🔐 حالة الجلسة: ' + (adminPassword ? 'مسجل الدخول' : 'غير مسجل') + '\n' +
       '📊 السعة القصوى: ' + MAX_CAPACITY + '\n' +
       '✅ البريد الوزاري @std.moe.om: إلزامي\n' +
-      '✅ الهاتف: اختياري في الواجهة\n' +
+      '✅ الهاتف: إلزامي وبأرقام إنجليزية (8 أرقام)\n' +
       '✅ حقل المدرسة: إلزامي\n' +
       '⭐ ترتيب العرض: من الأحدث إلى الأقدم';
   }
@@ -1059,6 +1118,8 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     setupGovernorateWilayatBinding();
     setupFormSubmission();
     setupLiveErrorClearing();
+    setupPhoneEnglishDigits();
+    setupSchoolGuard();
     setupAdminLogin();
   }
 
