@@ -1,1417 +1,384 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, ">
-  <meta name="description" content="التسجيل في قناة الدروس عن بُعد لحصص المراجعة - الصف الخامس">
-  <title>قناة الدروس عن بُعد | الأستاذ خليل البلوشي</title>
-  
-  <!-- الخطوط -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Readex+Pro:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary: #0d9488;
-      --primary-light: #14b8a6;
-      --primary-dark: #0f766e;
-      --secondary: #f59e0b;
-      --accent: #6366f1;
-      --bg-dark: #0f172a;
-      --bg-card: #1e293b;
-      --bg-light: #f8fafc;
-      --text-dark: #1e293b;
-      --text-light: #f1f5f9;
-      --text-muted: #94a3b8;
-      --border: rgba(255,255,255,0.1);
-      --glass: rgba(255,255,255,0.03);
-      --success: #10b981;
-      --error: #ef4444;
-      --warning: #f59e0b;
-    }
-    
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    body {
-      font-family: 'Readex Pro', 'Tajawal', sans-serif;
-      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 50%, #e0f2fe 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    
-    /* ===================================== */
-    /* الخلفية المتحركة */
-    /* ===================================== */
-    .bg-pattern {
-      position: fixed;
-      inset: 0;
-      background-image: 
-        radial-gradient(circle at 20% 30%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    
-    .floating-shapes {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 0;
-    }
-    
-    .shape {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.15;
-      animation: float 20s ease-in-out infinite;
-    }
-    
-    .shape:nth-child(1) {
-      width: 400px;
-      height: 400px;
-      background: var(--primary);
-      top: -100px;
-      right: -100px;
-      animation-delay: 0s;
-    }
-    
-    .shape:nth-child(2) {
-      width: 300px;
-      height: 300px;
-      background: var(--accent);
-      bottom: -50px;
-      left: -50px;
-      animation-delay: -5s;
-    }
-    
-    .shape:nth-child(3) {
-      width: 200px;
-      height: 200px;
-      background: var(--secondary);
-      top: 50%;
-      left: 50%;
-      animation-delay: -10s;
-    }
-    
-    @keyframes float {
-      0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      25% { transform: translate(30px, -30px) rotate(5deg) scale(1.05); }
-      50% { transform: translate(-20px, 20px) rotate(-5deg) scale(0.95); }
-      75% { transform: translate(20px, 10px) rotate(3deg) scale(1.02); }
-    }
-    
-    /* ===================================== */
-    /* الحاوية الرئيسية */
-    /* ===================================== */
-    .main-container {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      padding: 2rem 1rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    
-    /* ===================================== */
-    /* الهيدر */
-    /* ===================================== */
-    .header {
-      text-align: center;
-      margin-bottom: 2.5rem;
-      animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: white;
-      padding: 0.6rem 1.5rem;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
-    }
-    
-    .badge-icon {
-      font-size: 1.1rem;
-    }
-    
-    .main-title {
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      font-weight: 800;
-      color: var(--text-dark);
-      margin-bottom: 0.5rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-dark) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .subtitle {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-    
-    /* ===================================== */
-    /* تنويه المعلمين */
-    /* ===================================== */
-    .teacher-notice {
-      width: 100%;
-      max-width: 600px;
-      margin-bottom: 1.5rem;
-      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-    }
-    
-    .notice-content {
-      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-      border: 1px solid #f59e0b;
-      border-radius: 16px;
-      padding: 1.5rem;
-      display: flex;
-      gap: 1rem;
-      align-items: flex-start;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
-    }
-    
-    .notice-icon {
-      font-size: 2rem;
-      flex-shrink: 0;
-      filter: grayscale(0.2);
-    }
-    
-    .notice-text {
-      flex: 1;
-    }
-    
-    .notice-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #92400e;
-      margin-bottom: 0.5rem;
-    }
-    
-    .notice-desc {
-      font-size: 0.95rem;
-      color: #78350f;
-      line-height: 1.6;
-      font-weight: 500;
-    }
-    
-    /* ===================================== */
-    /* بطاقة النموذج */
-    /* ===================================== */
-    .form-card {
-      width: 100%;
-      max-width: 600px;
-      background: white;
-      border-radius: 28px;
-      padding: 2.5rem;
-      box-shadow: 
-        0 4px 6px rgba(0, 0, 0, 0.02),
-        0 12px 24px rgba(0, 0, 0, 0.04),
-        0 24px 48px rgba(0, 0, 0, 0.04);
-      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
-      border: 1px solid rgba(0, 0, 0, 0.04);
-    }
-    
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(40px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .form-header {
-      text-align: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 2px solid #f1f5f9;
-    }
-    
-    .form-icon {
-      width: 70px;
-      height: 70px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 2rem;
-    }
-    
-    .form-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-dark);
-      margin-bottom: 0.5rem;
-    }
-    
-    .form-desc {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-    
-    /* ===================================== */
-    /* حقول الإدخال */
-    /* ===================================== */
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-    
-    .form-label {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-dark);
-      margin-bottom: 0.6rem;
-    }
-    
-    .label-icon {
-      font-size: 1rem;
-    }
-    
-    .required {
-      color: var(--error);
-      font-size: 0.9rem;
-    }
-    
-    .form-input {
-      width: 100%;
-      padding: 1rem 1.25rem;
-      font-size: 1rem;
-      font-family: inherit;
-      border: 2px solid #e2e8f0;
-      border-radius: 14px;
-      background: #f8fafc;
-      color: var(--text-dark);
-      transition: all 0.3s ease;
-      outline: none;
-    }
-    
-    .form-input::placeholder {
-      color: #94a3b8;
-    }
-    
-    .form-input:hover {
-      border-color: #cbd5e1;
-    }
-    
-    .form-input:focus {
-      border-color: var(--primary);
-      background: white;
-      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
-    }
-    
-    .form-input.error {
-      border-color: var(--error);
-      background: #fef2f2;
-    }
-    
-    .form-input.error:focus {
-      box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
-    }
-    
-    select.form-input {
-      cursor: pointer;
-      appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: left 1rem center;
-      background-size: 1.2rem;
-      padding-left: 3rem;
-    }
-    
-    select.form-input:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-      background-color: #f1f5f9;
-    }
-    
-    /* رسالة خطأ الحقل */
-    .field-error {
-      display: none;
-      margin-top: 0.5rem;
-      padding: 0.5rem 0.75rem;
-      background: #fef2f2;
-      border-right: 3px solid var(--error);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: #dc2626;
-      font-weight: 500;
-    }
-    
-    .field-error.show {
-      display: block;
-      animation: slideDown 0.3s ease;
-    }
-    
-    /* ===================================== */
-    /* زر الإرسال */
-    /* ===================================== */
-    .submit-btn {
-      width: 100%;
-      padding: 1.1rem 2rem;
-      font-size: 1.1rem;
-      font-weight: 700;
-      font-family: inherit;
-      color: white;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      margin-top: 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .submit-btn::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    
-    .submit-btn:hover::before {
-      opacity: 1;
-    }
-    
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(13, 148, 136, 0.35);
-    }
-    
-    .submit-btn:active {
-      transform: translateY(0);
-    }
-    
-    .submit-btn:disabled {
-      opacity: 0.7;
-      cursor: not-allowed;
-      transform: none;
-    }
-    
-    .submit-btn:disabled:hover {
-      box-shadow: none;
-    }
-    
-    .submit-btn span {
-      position: relative;
-      z-index: 1;
-    }
-    
-    /* ===================================== */
-    /* رسالة الحالة */
-    /* ===================================== */
-    .status-message {
-      display: none;
-      padding: 1rem 1.25rem;
-      border-radius: 12px;
-      font-weight: 600;
-      text-align: center;
-      margin-top: 1rem;
-      animation: fadeIn 0.3s ease;
-    }
-    
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .status-message.success {
-      background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #a7f3d0;
-    }
-    
-    .status-message.error {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-    
-    .status-message.show {
-      display: block;
-    }
-    
-    /* ===================================== */
-    /* رسالة النجاح */
-    /* ===================================== */
-    .success-view {
-      display: none;
-      width: 100%;
-      max-width: 500px;
-      background: white;
-      border-radius: 28px;
-      padding: 3rem 2.5rem;
-      text-align: center;
-      box-shadow: 
-        0 4px 6px rgba(0, 0, 0, 0.02),
-        0 12px 24px rgba(0, 0, 0, 0.04),
-        0 24px 48px rgba(0, 0, 0, 0.04);
-      animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    
-    @keyframes scaleIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    
-    .success-view.show {
-      display: block;
-    }
-    
-    .success-icon {
-      width: 100px;
-      height: 100px;
-      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1.5rem;
-      font-size: 3rem;
-      animation: bounce 0.6s ease 0.3s;
-    }
-    
-    @keyframes bounce {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-    
-    .success-title {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--success);
-      margin-bottom: 0.75rem;
-    }
-    
-    .success-desc {
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 2rem;
-    }
-    
-    .reset-btn {
-      padding: 0.9rem 2rem;
-      font-size: 1rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .reset-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-    }
-    
-    /* ===================================== */
-    /* زر التحكم */
-    /* ===================================== */
-    .admin-trigger {
-      margin-top: 3rem;
-      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
-    }
-    
-    .admin-btn {
-      padding: 0.7rem 1.5rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: var(--bg-dark);
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .admin-btn:hover {
-      background: #1e293b;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
-    }
-    
-    /* ===================================== */
-    /* زر الاختبار */
-    /* ===================================== */
-    .test-section {
-      width: 100%;
-      max-width: 600px;
-      margin-bottom: 1.5rem;
-      animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-    }
-    
-    .test-btn {
-      padding: 0.8rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .test-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
-    }
-    
-    .test-result {
-      margin-top: 1rem;
-      padding: 1rem 1.25rem;
-      background: white;
-      border-radius: 14px;
-      min-height: 60px;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.04);
-    }
-    
-    /* ===================================== */
-    /* نافذة تسجيل الدخول */
-    /* ===================================== */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      animation: fadeIn 0.3s ease;
-    }
-    
-    .modal-overlay.show {
-      display: flex;
-    }
-    
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: white;
-      border-radius: 24px;
-      padding: 2.5rem;
-      animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    
-    .modal-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-    
-    .modal-icon {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 1.8rem;
-    }
-    
-    .modal-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--text-dark);
-    }
-    
-    .modal-error {
-      display: none;
-      padding: 0.8rem 1rem;
-      background: #fef2f2;
-      color: #dc2626;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-    
-    .modal-error.show {
-      display: block;
-      animation: shake 0.4s ease;
-    }
-    
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-    
-    .modal-actions {
-      display: flex;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-    }
-    
-    .modal-btn {
-      flex: 1;
-      padding: 0.9rem 1.5rem;
-      font-size: 1rem;
-      font-weight: 600;
-      font-family: inherit;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    
-    .modal-btn.primary {
-      color: white;
-      background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
-    }
-    
-    .modal-btn.primary:hover {
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
-      transform: translateY(-2px);
-    }
-    
-    .modal-btn.secondary {
-      color: var(--text-muted);
-      background: #f1f5f9;
-    }
-    
-    .modal-btn.secondary:hover {
-      background: #e2e8f0;
-    }
-    
-    /* ===================================== */
-    /* لوحة التحكم */
-    /* ===================================== */
-    .admin-panel {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: var(--bg-dark);
-      z-index: 200;
-      overflow: auto;
-    }
-    
-    .admin-panel.show {
-      display: block;
-      animation: fadeIn 0.3s ease;
-    }
-    
-    .admin-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 1.5rem;
-    }
-    
-    /* هيدر لوحة التحكم */
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 1.5rem;
-      background: var(--bg-card);
-      border-radius: 16px;
-      margin-bottom: 1.5rem;
-    }
-    
-    .admin-header-info h2 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: white;
-      margin-bottom: 0.25rem;
-    }
-    
-    .admin-header-info p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    
-    .logout-btn {
-      padding: 0.7rem 1.25rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: linear-gradient(135deg, var(--error) 0%, #dc2626 100%);
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    
-    .logout-btn:hover {
-      box-shadow: 0 4px 15px rgba(239, 68, 68, 0.35);
-      transform: translateY(-2px);
-    }
-    
-    /* شبكة لوحة التحكم */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-    
-    /* بطاقات الإحصائيات */
-    .stat-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 1.5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .stat-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      opacity: 0.1;
-    }
-    
-    .stat-card.primary::before {
-      background: var(--primary);
-    }
-    
-    .stat-card.accent::before {
-      background: var(--accent);
-    }
-    
-    .stat-card.warning::before {
-      background: var(--secondary);
-    }
-    
-    .stat-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    
-    .stat-card.primary .stat-icon {
-      background: rgba(13, 148, 136, 0.15);
-    }
-    
-    .stat-card.accent .stat-icon {
-      background: rgba(99, 102, 241, 0.15);
-    }
-    
-    .stat-card.warning .stat-icon {
-      background: rgba(245, 158, 11, 0.15);
-    }
-    
-    .stat-label {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0.25rem;
-    }
-    
-    .stat-value {
-      font-size: 2.5rem;
-      font-weight: 800;
-      color: white;
-    }
-    
-    /* بطاقة الأدوات */
-    .tools-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 1.5rem;
-    }
-    
-    .tools-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: white;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .tools-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-    
-    .tool-btn {
-      padding: 0.7rem 1.25rem;
-      font-size: 0.9rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    
-    .tool-btn.blue {
-      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-    }
-    
-    .tool-btn.green {
-      background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
-    }
-    
-    .tool-btn.purple {
-      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
-    }
-    
-    .tool-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    }
-    
-    .tools-result {
-      margin-top: 1rem;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 10px;
-      min-height: 50px;
-      font-size: 0.9rem;
-      color: var(--text-light);
-      line-height: 1.6;
-    }
-    
-    /* قسم البيانات */
-    .data-section {
-      background: var(--bg-card);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    
-    .data-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.25rem 1.5rem;
-      background: rgba(0, 0, 0, 0.2);
-      border-bottom: 1px solid var(--border);
-    }
-    
-    .data-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: white;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .refresh-btn {
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      font-family: inherit;
-      color: white;
-      background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-    
-    .refresh-btn:hover {
-      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
-      transform: translateY(-2px);
-    }
-    
-    /* البحث والفلترة */
-    .data-controls {
-      padding: 1rem 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    
-    .search-box {
-      flex: 1;
-      min-width: 200px;
-      position: relative;
-    }
-    
-    .search-input {
-      width: 100%;
-      padding: 0.75rem 1rem 0.75rem 2.5rem;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: white;
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      transition: all 0.3s ease;
-    }
-    
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-    
-    .search-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
-    }
-    
-    .search-icon {
-      position: absolute;
-      right: 0.9rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 1rem;
-      pointer-events: none;
-    }
-    
-    .filter-select {
-      padding: 0.75rem 1rem;
-      font-size: 0.95rem;
-      font-family: inherit;
-      color: white;
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      outline: none;
-      cursor: pointer;
-      min-width: 150px;
-    }
-    
-    .filter-select option {
-      background: var(--bg-dark);
-    }
-    
-    /* قائمة البيانات */
-    .data-list {
-      padding: 1rem 1.5rem;
-      max-height: 600px;
-      overflow-y: auto;
-    }
-    
-    .data-list::-webkit-scrollbar {
-      width: 6px;
-    }
-    
-    .data-list::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    
-    .data-list::-webkit-scrollbar-thumb {
-      background: var(--text-muted);
-      border-radius: 3px;
-    }
-    
-    /* بطاقة السجل */
-    .record-card {
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 14px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-      transition: all 0.3s ease;
-      border: 1px solid transparent;
-    }
-    
-    .record-card:hover {
-      background: rgba(0, 0, 0, 0.3);
-      border-color: var(--primary);
-      transform: translateX(-4px);
-    }
-    
-    .record-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1rem;
-    }
-    
-    .record-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: white;
-    }
-    
-    .record-badge {
-      padding: 0.3rem 0.7rem;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--primary-light);
-      background: rgba(13, 148, 136, 0.15);
-      border-radius: 20px;
-    }
-    
-    .record-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-    }
-    
-    .record-item {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 0.8rem;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 8px;
-    }
-    
-    .record-icon {
-      font-size: 1rem;
-      opacity: 0.7;
-    }
-    
-    .record-text {
-      font-size: 0.9rem;
-      color: var(--text-light);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    
-    .record-text.muted {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
-    
-    /* حالة فارغة */
-    .empty-state {
-      text-align: center;
-      padding: 4rem 2rem;
-    }
-    
-    .empty-icon {
-      font-size: 4rem;
-      opacity: 0.3;
-      margin-bottom: 1rem;
-    }
-    
-    .empty-text {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
-    
-    /* معلومات التصحيح */
-    .debug-section {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 1.5rem;
-      margin-top: 1.5rem;
-    }
-    
-    .debug-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: white;
-      margin-bottom: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    
-    .debug-content {
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 10px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.8rem;
-      color: #fbbf24;
-      line-height: 1.6;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    
-    /* التحميل */
-    .loading {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      color: var(--primary-light);
-    }
-    
-    .loading-spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid currentColor;
-      border-top-color: transparent;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-    
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    
-    /* ===================================== */
-    /* الاستجابة للشاشات الصغيرة */
-    /* ===================================== */
-    @media (max-width: 768px) {
-      .main-container {
-        padding: 1.5rem 1rem;
-      }
-      
-      .form-card {
-        padding: 2rem 1.5rem;
-      }
-      
-      .notice-content {
-        padding: 1.25rem;
-        flex-direction: column;
-        text-align: center;
-      }
-      
-      .notice-icon {
-        font-size: 2.5rem;
-      }
-      
-      .admin-header {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-      }
-      
-      .admin-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .record-grid {
-        grid-template-columns: 1fr;
-      }
-      
-      .data-controls {
-        flex-direction: column;
-      }
-      
-      .search-box {
-        width: 100%;
-      }
-      
-      .filter-select {
-        width: 100%;
-      }
-      
-      .modal-card {
-        padding: 2rem 1.5rem;
-      }
-      
-      .tools-grid {
-        flex-direction: column;
-      }
-      
-      .tool-btn {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-    
-    @media (max-width: 480px) {
-      .form-card {
-        border-radius: 20px;
-        padding: 1.5rem 1.25rem;
-      }
-      
-      .stat-value {
-        font-size: 2rem;
-      }
-    }
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { line-height: 1.7; }
-    .main-container, .form-card, .teacher-notice { min-width: 0; }
-    .form-input { min-height: 52px; font-size: 16px; transition: border-color .16s ease, box-shadow .16s ease; }
-    .form-input:focus-visible, button:focus-visible { outline: 3px solid rgba(13,148,136,.3); outline-offset: 2px; }
-    .input-hint { margin-top: .45rem; color: #475569; font-size: .84rem; line-height: 1.8; overflow-wrap: anywhere; }
-    .optional-label { font-size: .78rem; color: #475569; background: #e2e8f0; border-radius: 999px; padding: .1rem .6rem; }
-    .record-text { overflow-wrap: anywhere; }
-    @media (max-width: 600px) {
-      .main-container { padding: 1rem .75rem; }
-      .form-card { padding: 1.35rem 1rem; border-radius: 18px; }
-      .main-title { font-size: clamp(1.7rem, 7vw, 2.35rem); }
-      .form-input { padding: .85rem 1rem; }
-      .submit-btn { min-height: 52px; }
-    }
-    @media (min-width: 1600px) {
-      .form-card, .teacher-notice { max-width: 700px; }
-      .form-input, .form-label { font-size: 1.1rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-    }
-    /* إعادة تصميم الهوية البصرية لقناة الدروس عن بُعد */
-    :root { --primary:#2563eb; --primary-light:#3b82f6; --primary-dark:#1d4ed8; --accent:#0f766e; --bg-light:#f8fafc; --text-dark:#14243b; --text-muted:#53657e; }
-    body { background:#f4f7fc; color:var(--text-dark); }
-    .bg-pattern { background-image:radial-gradient(circle at 85% 5%,rgba(37,99,235,.09),transparent 38%),radial-gradient(circle at 5% 65%,rgba(13,148,136,.06),transparent 40%); }
-    .floating-shapes { display:none; }
-    .main-container { padding:clamp(24px,4vw,64px) 16px 36px; }
-    .header { max-width:760px; margin-bottom:25px; animation:none; }
-    .header .badge { background:#e8f0ff; color:#1d4ed8; box-shadow:none; border:1px solid #dbeafe; font-size:.88rem; margin-bottom:17px; }
-    .main-title { -webkit-text-fill-color:initial; background:none; color:#14243b; font-size:clamp(2.1rem,5vw,3.6rem); line-height:1.35; letter-spacing:0; margin-bottom:10px; }
-    .hero-lead { color:#475569; font-size:clamp(.96rem,2vw,1.12rem); line-height:1.95; margin:0 0 10px; }
-    .subtitle { font-size:.89rem; font-weight:600; color:#64748b; }
-    .channel-guidelines,.form-card { width:100%; max-width:680px; }
-    .channel-guidelines { background:#fff; border:1px solid #dde8f6; border-radius:22px; padding:clamp(20px,3vw,30px); margin-bottom:18px; box-shadow:0 12px 36px rgba(29,78,216,.045); }
-    .guidelines-head { display:flex; align-items:center; gap:14px; margin-bottom:14px; }
-    .guidelines-mark { width:54px; height:54px; display:grid; place-items:center; background:#eaf2ff; border-radius:16px; font-size:1.6rem; flex:none; }
-    .eyebrow { font-size:.76rem; font-weight:800; color:#2563eb; margin-bottom:3px; }
-    .channel-guidelines h2 { font-size:clamp(1.08rem,2.2vw,1.35rem); line-height:1.55; margin:0; }
-    .channel-guidelines>p { color:#52647b; font-size:.93rem; margin:0 0 15px; line-height:1.95; }
-    .guidelines-rule { display:flex; gap:12px; align-items:flex-start; padding:14px; border:1px solid #fee2e2; background:#fff7f7; border-radius:13px; margin-top:10px; }
-    .guidelines-rule.green { border-color:#cceee5; background:#f0fdf9; }
-    .guidelines-rule>span { flex:none; font-size:1.15rem; }
-    .guidelines-rule div { display:grid; gap:3px; }
-    .guidelines-rule strong { font-size:.91rem; color:#26344c; }
-    .guidelines-rule div span { color:#566579; font-size:.85rem; line-height:1.8; }
-    .form-card { border:1px solid #dde8f6; border-radius:22px; padding:clamp(20px,4vw,36px); box-shadow:0 15px 50px rgba(29,78,216,.06); animation:none; }
-    .form-header { margin-bottom:1.5rem; padding-bottom:1.3rem; }
-    .form-icon { border-radius:16px; background:#eff6ff; }
-    .form-title { font-size:clamp(1.2rem,2.4vw,1.5rem); }
-    .form-desc { line-height:1.85; color:#64748b; }
-    .form-input { background:#fff; border:1.5px solid #cdd9e8; border-radius:12px; }
-    .form-input:focus { border-color:#2563eb; box-shadow:0 0 0 4px rgba(37,99,235,.09); }
-    .submit-btn { background:#2563eb; border-radius:12px; box-shadow:0 5px 16px rgba(37,99,235,.2); }
-    .submit-btn::before { background:#1d4ed8; }
-    .admin-trigger { margin-top:24px; animation:none; }
-    .admin-btn { background:#e9eef7; color:#4b5e78; border:1px solid #dbe4f0; box-shadow:none; }
-    @media(max-width:600px){ .main-container{padding:24px 12px;} .channel-guidelines,.form-card{border-radius:17px;} .channel-guidelines{padding:18px;} .guidelines-rule{padding:12px;} .header{margin-bottom:18px;} }
-    .registration-closed { width:100%; max-width:680px; background:#fff; text-align:center; border:1px solid #dbe5f3; border-radius:22px; padding:clamp(26px,5vw,46px) clamp(18px,4vw,38px); box-shadow:0 12px 38px rgba(29,78,216,.07); }
-    .closed-icon { width:68px; height:68px; display:grid; place-items:center; border-radius:50%; background:#e8f8f0; color:#047857; margin:0 auto 18px; font-size:2rem; font-weight:800; }
-    .registration-closed h2 { font-size:clamp(1.4rem,3.4vw,1.9rem); color:#17304a; margin:0 0 15px; line-height:1.6; }
-    .registration-closed p { font-size:clamp(.93rem,2vw,1.04rem); color:#52647b; line-height:2; margin:0 0 8px; }
-    .closed-note { background:#f4f7fd; border:1px solid #e2eaf5; padding:16px; border-radius:14px; color:#334155; line-height:1.95; margin:20px 0; }
-    .registration-closed .closed-signature { font-size:.9rem; font-weight:700; color:#2563eb; margin-top:15px; }
-    @media(max-width:600px) { .registration-closed {border-radius:17px;} }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="طلبات الانضمام إلى دروس الأونلاين في مادة اللغة العربية للصف الخامس – الفصل الدراسي الثاني، بإشراف الأستاذ خليل البلوشي. التسجيل مفتوح الآن.">
+<meta name="theme-color" content="#07332f">
+<meta property="og:title" content="طلبات دروس الأونلاين – الفصل الدراسي الثاني | الأستاذ خليل البلوشي">
+<meta property="og:description" content="التسجيل مفتوح لطلبة الصف الخامس في مادة اللغة العربية. البريد الوزاري للطالب ضروري للدخول إلى الحصة ومتابعتها والتفاعل فيها.">
+<meta property="og:type" content="website">
+<title>طلبات دروس الأونلاين – الفصل الدراسي الثاني | الأستاذ خليل البلوشي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307332f'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4a017' font-family='serif' font-weight='bold'%3E%D8%B6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-950:#052622; --teal-900:#07332f; --teal-800:#0b4a43; --teal-700:#0f766e; --teal-600:#0d9488;
+  --gold:#c99700; --gold-bright:#e3b505; --gold-soft:#fdf3d7;
+  --cream:#faf6ec; --ivory:#fffdf7; --ink:#17302c; --muted:#4c5f5a;
+  --line:#e3dcc8; --error:#b91c1c; --error-bg:#fef2f2; --success:#047857; --success-bg:#ecfdf5;
+  --radius:20px; --shadow:0 18px 45px rgba(7,51,47,.13);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;min-height:100vh;overflow-x:hidden}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid rgba(201,151,0,.55);outline-offset:2px}
+
+/* ===== الترويسة ===== */
+.hero{position:relative;background:linear-gradient(160deg,var(--teal-950) 0%,var(--teal-900) 55%,var(--teal-800) 100%);color:var(--ivory);overflow:hidden;padding:clamp(34px,6vw,64px) 18px clamp(56px,8vw,84px);text-align:center}
+.hero::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:34px;background:var(--cream);clip-path:ellipse(75% 100% at 50% 115%)}
+.hero-dhad{position:absolute;inset-inline-start:-.12em;top:-.28em;font-size:clamp(11rem,30vw,21rem);font-weight:900;line-height:1;color:rgba(227,181,5,.13);pointer-events:none;user-select:none}
+.hero-dhad-2{inset-inline-start:auto;inset-inline-end:-.15em;top:auto;bottom:-.45em;font-size:clamp(8rem,22vw,15rem);color:rgba(255,253,247,.06)}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(227,181,5,.16);border:1px solid rgba(227,181,5,.65);color:#ffe9a8;padding:.4rem 1.1rem;border-radius:999px;font-size:.92rem;font-weight:800;margin-bottom:1.1rem}
+.hero-badge .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25);flex:none}
+.hero h1{font-size:clamp(1.9rem,5.6vw,3.3rem);font-weight:900;line-height:1.4;margin-bottom:.6rem}
+.hero h1 .gold{color:var(--gold-bright)}
+.hero-lead{font-size:clamp(1rem,2.4vw,1.18rem);color:#e9f2ec;max-width:620px;margin:0 auto .8rem;line-height:1.95}
+.hero-teacher{font-size:.98rem;font-weight:700;color:#ffe9a8}
+.hero-teacher::before,.hero-teacher::after{content:"—";margin:0 .6rem;color:rgba(227,181,5,.7)}
+
+/* ===== الحاوية ===== */
+.main-container{position:relative;z-index:2;max-width:720px;margin:-34px auto 0;padding:0 14px 40px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
+
+/* ===== تنبيه البريد الوزاري ===== */
+.email-alert{background:var(--gold-soft);border:2px solid var(--gold);border-radius:var(--radius);padding:clamp(18px,3.5vw,26px);box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start}
+.email-alert-icon{flex:none;width:52px;height:52px;border-radius:50%;background:var(--teal-900);color:var(--gold-bright);display:grid;place-items:center;font-size:1.45rem}
+.email-alert h2{font-size:clamp(1.08rem,2.6vw,1.3rem);font-weight:900;color:#6b4e00;line-height:1.6;margin-bottom:.35rem}
+.email-alert p{color:#57451a;font-size:.98rem;line-height:1.95}
+.email-alert strong{color:#4a3800}
+.email-alert .domain{direction:ltr;unicode-bidi:embed;font-weight:800;color:var(--teal-800)}
+
+/* ===== إرشادات القناة ===== */
+.channel-guidelines{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3.5vw,28px);box-shadow:0 8px 26px rgba(7,51,47,.07)}
+.guidelines-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.guidelines-mark{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--teal-900);color:var(--gold-bright);border-radius:15px;font-size:1.55rem;font-weight:900}
+.eyebrow{font-size:.78rem;font-weight:800;color:var(--teal-700);margin-bottom:2px}
+.channel-guidelines h2{font-size:clamp(1.1rem,2.6vw,1.35rem);font-weight:800;line-height:1.55}
+.channel-guidelines>p{color:var(--muted);font-size:.95rem;line-height:1.95;margin-bottom:14px}
+.guidelines-rule{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1px solid #f3d9d9;background:#fff8f8;border-radius:14px;margin-top:10px}
+.guidelines-rule>span{flex:none;font-size:1.15rem;line-height:1.6}
+.guidelines-rule div{display:grid;gap:2px}
+.guidelines-rule strong{font-size:.94rem}
+.guidelines-rule div span{color:var(--muted);font-size:.88rem;line-height:1.85}
+
+/* ===== بطاقة النموذج ===== */
+.form-card{background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--teal-800);border-radius:var(--radius);padding:clamp(22px,4.5vw,38px);box-shadow:var(--shadow)}
+.form-header{text-align:center;margin-bottom:1.6rem;padding-bottom:1.3rem;border-bottom:2px dashed var(--line)}
+.form-icon{width:68px;height:68px;margin:0 auto .9rem;border-radius:50%;background:var(--teal-900);color:var(--gold-bright);display:grid;place-items:center;font-size:1.9rem;font-weight:900;border:3px solid var(--gold)}
+.form-title{font-size:clamp(1.3rem,3vw,1.6rem);font-weight:900;color:var(--teal-900);margin-bottom:.4rem;line-height:1.55}
+.form-desc{color:var(--muted);font-size:.95rem;line-height:1.9}
+.form-group{margin-bottom:1.2rem}
+.form-label{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;font-size:.95rem;font-weight:800;color:var(--teal-900);margin-bottom:.55rem}
+.label-icon{font-size:1rem}
+.required{color:var(--error)}
+.optional-label{font-size:.76rem;font-weight:700;color:var(--muted);background:#efe9d8;border-radius:999px;padding:.08rem .65rem}
+.form-input{width:100%;min-height:54px;padding:.85rem 1.05rem;font-size:16px;border:1.5px solid #cfc7ab;border-radius:13px;background:#fff;color:var(--ink);transition:border-color .16s ease,box-shadow .16s ease}
+.form-input::placeholder{color:#8a958f}
+.form-input:hover{border-color:var(--teal-600)}
+.form-input:focus{outline:none;border-color:var(--teal-700);box-shadow:0 0 0 4px rgba(15,118,110,.16)}
+.form-input.error{border-color:var(--error);background:var(--error-bg)}
+.form-input.error:focus{box-shadow:0 0 0 4px rgba(185,28,28,.14)}
+.form-input.ltr{direction:ltr;text-align:left}
+select.form-input{cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230b4a43' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 1rem center;background-size:1.15rem;padding-left:2.9rem}
+select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3efe2}
+.input-hint{margin-top:.5rem;color:#6b5510;background:var(--gold-soft);border:1px solid #ecd88f;border-radius:10px;padding:.55rem .8rem;font-size:.87rem;line-height:1.85}
+.input-hint.plain{color:var(--muted);background:transparent;border:none;padding:0 .1rem}
+.input-hint .domain{direction:ltr;unicode-bidi:embed;font-weight:800;color:var(--teal-800)}
+.field-error{display:none;margin-top:.5rem;padding:.5rem .8rem;background:var(--error-bg);border-inline-start:3px solid var(--error);border-radius:8px;font-size:.87rem;color:var(--error);font-weight:700}
+.field-error.show{display:block}
+.submit-btn{width:100%;min-height:58px;padding:1rem 2rem;margin-top:.6rem;font-size:1.12rem;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--teal-700),var(--teal-900));border:2px solid var(--gold);border-radius:14px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;display:flex;align-items:center;justify-content:center;gap:.5rem}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 26px rgba(7,51,47,.32)}
+.submit-btn:active:not(:disabled){transform:translateY(0)}
+.submit-btn:disabled{opacity:.65;cursor:not-allowed}
+.status-message{display:none;padding:1rem 1.2rem;border-radius:12px;font-weight:800;text-align:center;margin-top:1rem;line-height:1.85}
+.status-message.success{background:var(--success-bg);color:var(--success);border:1px solid #a7f3d0}
+.status-message.error{background:var(--error-bg);color:var(--error);border:1px solid #fecaca}
+.status-message.show{display:block}
+.loading{display:inline-flex;align-items:center;gap:.55rem}
+.loading-spinner{width:19px;height:19px;flex:none;border:2.5px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== رسالة النجاح ===== */
+.success-view{display:none;background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:var(--radius);padding:clamp(28px,5vw,44px) clamp(20px,4vw,36px);text-align:center;box-shadow:var(--shadow)}
+.success-view.show{display:block}
+.success-icon{width:92px;height:92px;margin:0 auto 1.2rem;border-radius:50%;background:var(--success-bg);border:3px solid var(--gold);display:grid;place-items:center;font-size:2.6rem}
+.success-title{font-size:1.7rem;font-weight:900;color:var(--teal-900);margin-bottom:.6rem}
+.success-desc{color:var(--muted);font-size:1rem;line-height:1.95;margin-bottom:1.2rem}
+.success-email-note{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:13px;padding:14px 16px;color:#57451a;font-size:.95rem;line-height:1.95;margin-bottom:1.5rem;text-align:start}
+.success-email-note strong{color:#4a3800}
+.reset-btn{padding:.85rem 2rem;font-size:1rem;font-weight:800;color:#fff;background:var(--teal-800);border:2px solid var(--gold);border-radius:12px;cursor:pointer;transition:transform .16s ease}
+.reset-btn:hover{transform:translateY(-2px)}
+
+/* ===== التذييل وزر المشرفين ===== */
+.page-footer{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.9;padding:4px 10px 0}
+.page-footer .dhad{color:var(--gold);font-weight:900;font-size:1.05rem}
+.admin-trigger{text-align:center;margin-top:2px}
+.admin-btn{padding:.55rem 1.3rem;font-size:.86rem;font-weight:700;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;cursor:pointer;transition:background .16s ease,color .16s ease}
+.admin-btn:hover{background:#efe9d8;color:var(--teal-900)}
+
+/* ===== نافذة تسجيل دخول المشرفين ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,38,34,.72);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal-card{width:100%;max-width:420px;background:var(--ivory);border-radius:22px;padding:2.2rem 1.8rem;border-top:6px solid var(--teal-800)}
+.modal-header{text-align:center;margin-bottom:1.6rem}
+.modal-icon{width:60px;height:60px;margin:0 auto .9rem;border-radius:50%;background:var(--teal-900);color:var(--gold-bright);display:grid;place-items:center;font-size:1.6rem}
+.modal-title{font-size:1.35rem;font-weight:900;color:var(--teal-900)}
+.modal-error{display:none;padding:.8rem 1rem;background:var(--error-bg);color:var(--error);border-radius:10px;font-size:.92rem;font-weight:800;text-align:center;margin-bottom:1rem}
+.modal-error.show{display:block}
+.modal-actions{display:flex;gap:.7rem;margin-top:1.4rem}
+.modal-btn{flex:1;min-height:52px;padding:.8rem 1.2rem;font-size:1rem;font-weight:800;border-radius:12px;cursor:pointer;border:2px solid transparent}
+.modal-btn.primary{color:#fff;background:var(--teal-800);border-color:var(--gold)}
+.modal-btn.primary:disabled{opacity:.65;cursor:not-allowed}
+.modal-btn.secondary{color:var(--muted);background:#efe9d8}
+
+/* ===== لوحة التحكم ===== */
+.admin-panel{display:none;position:fixed;inset:0;background:var(--teal-950);z-index:200;overflow:auto}
+.admin-panel.show{display:block}
+.admin-container{max-width:1400px;margin:0 auto;padding:1.4rem}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.2rem 1.4rem;background:var(--teal-900);border:1px solid rgba(227,181,5,.35);border-radius:16px;margin-bottom:1.4rem}
+.admin-header-info h2{font-size:1.35rem;font-weight:900;color:var(--ivory)}
+.admin-header-info p{font-size:.9rem;color:#cfe3d8}
+.logout-btn{padding:.65rem 1.2rem;font-size:.9rem;font-weight:800;color:#fff;background:#b91c1c;border:none;border-radius:10px;cursor:pointer}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.4rem;margin-bottom:1.4rem}
+.stat-card,.tools-card{background:var(--teal-900);border:1px solid rgba(227,181,5,.25);border-radius:16px;padding:1.4rem}
+.stat-icon{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:1.45rem;margin-bottom:.9rem;background:rgba(227,181,5,.15)}
+.stat-label{font-size:.9rem;color:#cfe3d8}
+.stat-value{font-size:2.4rem;font-weight:900;color:var(--ivory);line-height:1.3}
+.tools-title{font-size:1.08rem;font-weight:800;color:var(--ivory);margin-bottom:1rem}
+.tools-grid{display:flex;flex-wrap:wrap;gap:.7rem}
+.tool-btn{padding:.65rem 1.15rem;font-size:.9rem;font-weight:800;color:var(--teal-950);background:var(--gold-bright);border:none;border-radius:10px;cursor:pointer}
+.tool-btn:hover{background:#f2c94c}
+.tools-result{margin-top:1rem;padding:.9rem;background:rgba(0,0,0,.28);border-radius:10px;min-height:48px;font-size:.92rem;color:var(--ivory);line-height:1.7;overflow-wrap:anywhere}
+.data-section{background:var(--teal-900);border:1px solid rgba(227,181,5,.25);border-radius:16px;overflow:hidden}
+.data-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.1rem 1.4rem;background:rgba(0,0,0,.25)}
+.data-title{font-size:1.08rem;font-weight:800;color:var(--ivory)}
+.refresh-btn{padding:.5rem 1rem;font-size:.87rem;font-weight:800;color:var(--teal-950);background:var(--gold-bright);border:none;border-radius:8px;cursor:pointer}
+.data-controls{padding:1rem 1.4rem;display:flex;flex-wrap:wrap;gap:.7rem;border-bottom:1px solid rgba(255,253,247,.14)}
+.search-box{flex:1;min-width:min(220px,100%);position:relative}
+.search-input{width:100%;min-height:48px;padding:.7rem 2.6rem .7rem 1rem;font-size:16px;color:var(--ivory);background:rgba(0,0,0,.28);border:1px solid rgba(255,253,247,.25);border-radius:10px}
+.search-input::placeholder{color:#a9c4b6}
+.search-icon{position:absolute;inset-inline-start:.9rem;top:50%;transform:translateY(-50%);pointer-events:none}
+.filter-select{min-height:48px;padding:.7rem 1rem;font-size:16px;color:var(--ivory);background:rgba(0,0,0,.28);border:1px solid rgba(255,253,247,.25);border-radius:10px;cursor:pointer;min-width:min(170px,100%)}
+.filter-select option{background:var(--teal-950);color:var(--ivory)}
+.data-list{padding:1rem 1.4rem;max-height:620px;overflow-y:auto}
+.record-card{background:rgba(0,0,0,.25);border:1px solid rgba(255,253,247,.1);border-radius:14px;padding:1.15rem;margin-bottom:1rem}
+.record-header{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:.9rem}
+.record-name{font-size:1.12rem;font-weight:800;color:var(--ivory);overflow-wrap:anywhere}
+.record-badge{flex:none;padding:.25rem .7rem;font-size:.78rem;font-weight:800;color:var(--teal-950);background:var(--gold-bright);border-radius:999px}
+.record-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:.65rem}
+.record-item{display:flex;align-items:center;gap:.5rem;padding:.55rem .75rem;background:rgba(255,253,247,.05);border-radius:8px;min-width:0}
+.record-text{font-size:.9rem;color:var(--ivory);overflow-wrap:anywhere}
+.record-text.muted{color:#cfe3d8;font-size:.83rem}
+.empty-state{text-align:center;padding:3.5rem 1.5rem}
+.empty-icon{font-size:3.4rem;opacity:.55;margin-bottom:.8rem}
+.empty-text{font-size:1.05rem;color:#cfe3d8}
+.debug-section{background:var(--teal-900);border:1px solid rgba(227,181,5,.25);border-radius:16px;padding:1.4rem;margin-top:1.4rem}
+.debug-title{font-size:1rem;font-weight:800;color:var(--ivory);margin-bottom:.9rem}
+.debug-content{padding:1rem;background:rgba(0,0,0,.32);border-radius:10px;font-size:.85rem;color:#ffe9a8;line-height:1.8;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+@media (max-width:600px){
+  .main-container{padding:0 10px 32px;gap:14px}
+  .email-alert{flex-direction:column;gap:10px}
+  .email-alert-icon{width:46px;height:46px;font-size:1.25rem}
+  .modal-actions{flex-direction:column}
+  .admin-container{padding:1rem .7rem}
+  .data-list,.data-controls{padding-inline:.8rem}
+  .tools-grid{flex-direction:column}
+  .tool-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+</style>
 </head>
 <body>
 
-<!-- الخلفية -->
-<div class="bg-pattern"></div>
-<div class="floating-shapes">
-  <div class="shape"></div>
-  <div class="shape"></div>
-  <div class="shape"></div>
-</div>
+<header class="hero">
+  <span class="hero-dhad" aria-hidden="true">ض</span>
+  <span class="hero-dhad hero-dhad-2" aria-hidden="true">ض</span>
+  <div class="hero-inner">
+    <p class="hero-badge"><span class="dot" aria-hidden="true"></span> التسجيل مفتوح الآن – الفصل الدراسي الثاني</p>
+    <h1>طلبات دروس الأونلاين<br><span class="gold">الفصل الدراسي الثاني</span></h1>
+    <p class="hero-lead">حصص مراجعة تعليمية عن بُعد لطلبة الصف الخامس في مادة اللغة العربية</p>
+    <p class="hero-teacher">إشراف: الأستاذ خليل البلوشي</p>
+  </div>
+</header>
 
-<!-- المحتوى الرئيسي -->
 <main class="main-container">
-  
-  <!-- الهيدر -->
-  <header class="header">
-    <div class="badge">
-      <span class="badge-icon">✨</span>
-      <span>مرحباً بكم</span>
+
+  <!-- تنبيه البريد الوزاري: يظهر قبل النموذج حتى لا يُفوَّت -->
+  <section class="email-alert" role="note" aria-labelledby="email-alert-title">
+    <div class="email-alert-icon" aria-hidden="true">✉️</div>
+    <div>
+      <h2 id="email-alert-title">تنبيه مهم: البريد الوزاري للطالب ضروري</h2>
+      <p>حتى يتمكّن الطالب من <strong>الدخول إلى الحصة ومتابعتها والتفاعل فيها</strong>، لا بدّ من إدخال <strong>بريده الإلكتروني الوزاري الصحيح</strong> المنتهي بـ <span class="domain">@std.moe.om</span> في نموذج الطلب أدناه. يرجى التأكد من كتابته بدقة؛ فأي خطأ فيه قد يمنع الطالب من دخول الحصة.</p>
     </div>
-    <h1 class="main-title">قناة الدروس عن بُعد</h1>
-    <p class="hero-lead">حصص مراجعة تعليمية لطلبة الصف الخامس في مادة اللغة العربية</p>
-    <p class="subtitle">إشراف: الأستاذ خليل البلوشي</p>
-  </header>
-  
+  </section>
+
   <section class="channel-guidelines" aria-labelledby="guidelines-title">
-    <div class="guidelines-head"><span class="guidelines-mark" aria-hidden="true">📚</span><div><p class="eyebrow">قبل التسجيل</p><h2 id="guidelines-title">مرحبًا بك في قناة المراجعة</h2></div></div>
-    <p>هذه القناة مخصصة لطلبة الصف الخامس لحضور حصص المراجعة عن بُعد ومتابعة الشرح التعليمي.</p>
-    <div class="guidelines-rule"><span aria-hidden="true">🔕</span><div><strong>قناة تعليمية للإعلان والمتابعة فقط</strong><span>يُمنع الحوار والنقاش والدردشة داخل القناة، ويُرجى الالتزام بالتعليمات وتنظيم الحصص.</span></div></div>
-    <div class="guidelines-rule green"><span aria-hidden="true">✉️</span><div><strong>البريد الوزاري شرط للتسجيل</strong><span>يجب إدخال بريد الطالب المنتهي بـ <b dir="ltr">@std.moe.om</b>، ورقم الهاتف اختياري.</span></div></div>
+    <div class="guidelines-head">
+      <span class="guidelines-mark" aria-hidden="true">ض</span>
+      <div>
+        <p class="eyebrow">قبل التسجيل</p>
+        <h2 id="guidelines-title">مرحبًا بك في قناة المراجعة</h2>
+      </div>
+    </div>
+    <p>هذه القناة مخصصة لطلبة الصف الخامس لحضور حصص المراجعة عن بُعد في مادة اللغة العربية خلال الفصل الدراسي الثاني، ومتابعة الشرح التعليمي.</p>
+    <div class="guidelines-rule">
+      <span aria-hidden="true">🔕</span>
+      <div>
+        <strong>قناة تعليمية للإعلان والمتابعة فقط</strong>
+        <span>يُمنع الحوار والنقاش والدردشة داخل القناة، ويُرجى الالتزام بالتعليمات وتنظيم الحصص.</span>
+      </div>
+    </div>
   </section>
-  
-  <!-- تم إغلاق باب التسجيل؛ لا يُعرض نموذج إدخال أو إرسال بيانات -->
-  <section class="registration-closed" role="status" aria-labelledby="closed-title">
-    <div class="closed-icon" aria-hidden="true">✓</div>
-    <h2 id="closed-title">اكتمل العدد وأُغلق باب التسجيل</h2>
-    <p>نشكر جميع الطلبة على اهتمامهم بالانضمام إلى قناة الدروس عن بُعد.</p>
-    <p>نُفيدكم بأنه تم إيقاف استقبال طلبات التسجيل الجديدة بعد اكتمال العدد المحدد.</p>
-    <div class="closed-note">القناة مخصصة لحصص المراجعة التعليمية لطلبة الصف الخامس، ويُمنع الحوار والنقاش داخلها.</div>
-    <p class="closed-signature">إشراف: الأستاذ خليل البلوشي</p>
-  </section>
-  
-  <!-- زر المشرفين -->
+
+  <!-- نموذج طلب الانضمام: مفتوح لاستقبال طلبات الفصل الدراسي الثاني -->
+  <div id="form-container" class="form-card">
+    <form id="join-form" novalidate>
+      <div class="form-header">
+        <div class="form-icon" aria-hidden="true">ض</div>
+        <h2 class="form-title">طلب الانضمام إلى دروس الأونلاين</h2>
+        <p class="form-desc">أدخل بيانات الطالب بدقة لإرسال طلب الانضمام إلى حصص المراجعة للفصل الدراسي الثاني</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="name">
+          <span class="label-icon" aria-hidden="true">👤</span>
+          <span>اسم الطالب/ــة</span>
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input type="text" id="name" name="name" required minlength="3" maxlength="100" class="form-input"
+               placeholder="مثال: أحمد محمد سالم" autocomplete="name"
+               aria-required="true" aria-describedby="name-error">
+        <div id="name-error" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">
+          <span class="label-icon" aria-hidden="true">📧</span>
+          <span>البريد الإلكتروني الوزاري للطالب</span>
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input type="email" id="email" name="email" required class="form-input ltr" dir="ltr"
+               placeholder="student@std.moe.om" maxlength="120"
+               pattern="[A-Za-z0-9._%+\-]+@std\.moe\.om"
+               title="البريد الوزاري المنتهي بـ @std.moe.om" autocomplete="email" inputmode="email"
+               aria-required="true" aria-describedby="email-hint email-error">
+        <p class="input-hint" id="email-hint">⚠️ <strong>هذا البريد هو وسيلة دخول الطالب إلى الحصة ومتابعتها والتفاعل فيها</strong>، فتأكد من إدخاله صحيحًا كما هو، وهو بريد الطالب الوزاري المنتهي بـ <span class="domain">@std.moe.om</span>.</p>
+        <div id="email-error" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="phone">
+          <span class="label-icon" aria-hidden="true">📱</span>
+          <span>رقم الهاتف</span>
+          <span class="optional-label">اختياري</span>
+        </label>
+        <input type="tel" id="phone" name="phone" inputmode="numeric" pattern="[0-9]{8}"
+               minlength="8" maxlength="8" class="form-input ltr" dir="ltr"
+               placeholder="99123456" autocomplete="tel" aria-describedby="phone-hint phone-error">
+        <p class="input-hint plain" id="phone-hint">اختياري، وعند إدخاله يجب أن يتكون من 8 أرقام.</p>
+        <div id="phone-error" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="governorate">
+          <span class="label-icon" aria-hidden="true">🏛️</span>
+          <span>المحافظة</span>
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <select id="governorate" name="governorate" class="form-input" required
+                aria-required="true" aria-describedby="governorate-error">
+          <option value="">اختر المحافظة...</option>
+          <option value="مسقط">مسقط</option>
+          <option value="ظفار">ظفار</option>
+          <option value="مسندم">مسندم</option>
+          <option value="البريمي">البريمي</option>
+          <option value="الداخلية">الداخلية</option>
+          <option value="شمال الباطنة">شمال الباطنة</option>
+          <option value="جنوب الباطنة">جنوب الباطنة</option>
+          <option value="جنوب الشرقية">جنوب الشرقية</option>
+          <option value="شمال الشرقية">شمال الشرقية</option>
+          <option value="الظاهرة">الظاهرة</option>
+          <option value="الوسطى">الوسطى</option>
+        </select>
+        <div id="governorate-error" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="wilayat">
+          <span class="label-icon" aria-hidden="true">📍</span>
+          <span>الولاية</span>
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <select id="wilayat" name="wilayat" class="form-input" disabled required
+                aria-required="true" aria-describedby="wilayat-error">
+          <option value="">اختر الولاية...</option>
+        </select>
+        <div id="wilayat-error" class="field-error" role="alert"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="school">
+          <span class="label-icon" aria-hidden="true">🏫</span>
+          <span>المدرسة</span>
+          <span class="required" aria-hidden="true">*</span>
+        </label>
+        <input type="text" id="school" name="school" required minlength="3" maxlength="100" class="form-input"
+               placeholder="مثال: مدرسة سعد بن معاذ للتعليم الأساسي"
+               aria-required="true" aria-describedby="school-error">
+        <div id="school-error" class="field-error" role="alert"></div>
+      </div>
+
+      <button type="submit" id="submit-btn" class="submit-btn">
+        <span>إرسال طلب الانضمام</span>
+      </button>
+
+      <div id="form-status" class="status-message" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+
+  <!-- رسالة النجاح -->
+  <div id="success-view" class="success-view" tabindex="-1" role="status">
+    <div class="success-icon" aria-hidden="true">🎉</div>
+    <h2 class="success-title">تم الإرسال بنجاح!</h2>
+    <p class="success-desc">تم استلام طلب الانضمام إلى دروس الأونلاين للفصل الدراسي الثاني.</p>
+    <p class="success-email-note">📌 <strong>تذكير:</strong> سيحتاج الطالب إلى <strong>بريده الإلكتروني الوزاري</strong> الذي سجّل به للدخول إلى الحصة ومتابعتها والتفاعل فيها، فاحرص على الاحتفاظ به وتجهيزه قبل موعد الحصة.</p>
+    <button type="button" onclick="resetForm()" class="reset-btn">📝 إرسال طلب آخر</button>
+  </div>
+
+  <p class="page-footer"><span class="dhad" aria-hidden="true">ض</span> قناة الأستاذ خليل البلوشي – اللغة العربية للصف الخامس <span class="dhad" aria-hidden="true">ض</span></p>
+
   <div class="admin-trigger">
     <button type="button" onclick="showAdminLogin()" class="admin-btn">
-      <span>🔐</span>
+      <span aria-hidden="true">🔐</span>
       <span>دخول المشرفين</span>
     </button>
   </div>
-  
 </main>
 
 <!-- نافذة تسجيل الدخول -->
 <div id="login-modal" class="modal-overlay" role="dialog" aria-labelledby="modal-title" aria-modal="true">
   <div class="modal-card">
     <div class="modal-header">
-      <div class="modal-icon">🔐</div>
+      <div class="modal-icon" aria-hidden="true">🔐</div>
       <h3 id="modal-title" class="modal-title">تسجيل دخول المشرفين</h3>
     </div>
-    
     <form id="login-form">
       <div id="login-error" class="modal-error" role="alert"></div>
-      
       <div class="form-group">
         <label class="form-label" for="admin-password">
-          <span class="label-icon">🔑</span>
+          <span class="label-icon" aria-hidden="true">🔑</span>
           <span>كلمة المرور</span>
         </label>
-        <input 
-          type="password" 
-          id="admin-password" 
-          required 
-          class="form-input" 
-          placeholder="أدخل كلمة المرور" 
-          autocomplete="current-password">
+        <input type="password" id="admin-password" required class="form-input"
+               placeholder="أدخل كلمة المرور" autocomplete="current-password">
       </div>
-      
       <div class="modal-actions">
         <button type="submit" id="login-btn" class="modal-btn primary">✅ دخول</button>
         <button type="button" onclick="hideAdminLogin()" class="modal-btn secondary">✕ إلغاء</button>
@@ -1423,91 +390,52 @@
 <!-- لوحة التحكم -->
 <div id="admin-panel" class="admin-panel">
   <div class="admin-container">
-    
-    <!-- هيدر اللوحة -->
     <div class="admin-header">
       <div class="admin-header-info">
         <h2>🎛️ لوحة التحكم</h2>
-        <p>مرحباً بك في لوحة إدارة الطلبات</p>
+        <p>مرحباً بك في لوحة إدارة طلبات دروس الأونلاين – الفصل الدراسي الثاني</p>
       </div>
       <button type="button" onclick="logoutAdmin()" class="logout-btn">
-        <span>🚪</span>
+        <span aria-hidden="true">🚪</span>
         <span>تسجيل الخروج</span>
       </button>
     </div>
-    
-    <!-- الإحصائيات والأدوات -->
+
     <div class="admin-grid">
-      
-      <!-- إجمالي الطلبات -->
-      <div class="stat-card primary">
-        <div class="stat-icon">📊</div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📊</div>
         <div class="stat-label">إجمالي الطلبات</div>
         <div class="stat-value" id="total-count">—</div>
       </div>
-      
-      <!-- الطلبات المتبقية -->
-      <div class="stat-card accent">
-        <div class="stat-icon">📋</div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">📋</div>
         <div class="stat-label">المتبقي من 1870</div>
         <div class="stat-value" id="remaining-count">—</div>
       </div>
-      
-      <!-- أدوات التحكم -->
       <div class="tools-card">
-        <div class="tools-title">
-          <span>🔧</span>
-          <span>أدوات سريعة</span>
-        </div>
+        <div class="tools-title">🔧 أدوات سريعة</div>
         <div class="tools-grid">
-          <button type="button" onclick="adminTestConnection()" class="tool-btn blue">
-            <span>📡</span>
-            <span>اختبار الاتصال</span>
-          </button>
-          <button type="button" onclick="loadAllRecords()" class="tool-btn green">
-            <span>📥</span>
-            <span>تحديث البيانات</span>
-          </button>
-          <button type="button" onclick="exportData()" class="tool-btn purple">
-            <span>📤</span>
-            <span>تصدير CSV</span>
-          </button>
+          <button type="button" onclick="adminTestConnection()" class="tool-btn">📡 اختبار الاتصال</button>
+          <button type="button" onclick="loadAllRecords()" class="tool-btn">📥 تحديث البيانات</button>
+          <button type="button" onclick="exportData()" class="tool-btn">📤 تصدير CSV</button>
         </div>
-        <div id="admin-result" class="tools-result"></div>
+        <div id="admin-result" class="tools-result" role="status" aria-live="polite"></div>
       </div>
-      
     </div>
-    
-    <!-- قسم البيانات -->
+
     <div class="data-section">
-      
       <div class="data-header">
-        <div class="data-title">
-          <span>📋</span>
-          <span>سجل الطلبات</span>
-        </div>
-        <button type="button" onclick="loadAllRecords()" class="refresh-btn">
-          <span>🔄</span>
-          <span>تحديث</span>
-        </button>
+        <div class="data-title">📋 سجل الطلبات</div>
+        <button type="button" onclick="loadAllRecords()" class="refresh-btn">🔄 تحديث</button>
       </div>
-      
       <div class="data-controls">
         <div class="search-box">
-          <input 
-            type="text" 
-            id="search-input" 
-            class="search-input" 
-            placeholder="البحث بالاسم أو البريد أو الهاتف..." 
-            oninput="filterRecords()"
-            aria-label="البحث في السجلات">
+          <input type="text" id="search-input" class="search-input"
+                 placeholder="البحث بالاسم أو البريد أو الهاتف..."
+                 oninput="filterRecords()" aria-label="البحث في السجلات">
           <span class="search-icon" aria-hidden="true">🔍</span>
         </div>
-        <select 
-          id="filter-governorate" 
-          class="filter-select" 
-          onchange="filterRecords()"
-          aria-label="فلترة حسب المحافظة">
+        <select id="filter-governorate" class="filter-select" onchange="filterRecords()" aria-label="فلترة حسب المحافظة">
           <option value="">كل المحافظات</option>
           <option value="مسقط">مسقط</option>
           <option value="ظفار">ظفار</option>
@@ -1522,42 +450,38 @@
           <option value="الوسطى">الوسطى</option>
         </select>
       </div>
-      
       <div id="records-list" class="data-list">
         <div class="empty-state">
-          <div class="empty-icon">📭</div>
+          <div class="empty-icon" aria-hidden="true">📭</div>
           <div class="empty-text">اضغط على "تحديث البيانات" لعرض الطلبات</div>
         </div>
       </div>
-      
     </div>
-    
-    <!-- معلومات التصحيح -->
+
     <div class="debug-section">
-      <div class="debug-title">
-        <span>🐛</span>
-        <span>معلومات التصحيح</span>
-      </div>
+      <div class="debug-title">🐛 معلومات التصحيح</div>
       <div id="debug-info" class="debug-content"></div>
     </div>
-    
   </div>
 </div>
 
 <script>
 (function() {
   'use strict';
-  
+
   // ============================================
-  // الإعدادات
+  // الإعدادات (وجهة الإرسال كما هي دون تغيير)
   // ============================================
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpnsPz48lcdp_PHjkrLjveajBRM5DEv5CyDIcusCSwpQuUpH-RnN-pF1qM8nCOsno9/exec';
   const MAX_CAPACITY = 1870;
-  
+  const REQUEST_TIMEOUT_MS = 30000;
+
   let isSubmitting = false;
   let adminPassword = null;
   let allRecords = [];
-  
+  let statusTimer = null;
+  let lastFocusedElement = null;
+
   // ============================================
   // المحافظات والولايات
   // ============================================
@@ -1574,258 +498,323 @@
     "الظاهرة": ["عبري", "ينقل", "ضنك"],
     "الوسطى": ["هيماء", "الدقم", "محوت", "الجازر"]
   };
-  
+
   // ============================================
   // دوال المساعدة
   // ============================================
-  
-  // تنظيف قيمة النص
   function sanitizeInput(value) {
     if (typeof value !== 'string') return '';
     return value.trim().replace(/\s+/g, ' ');
   }
-  
-  // التحقق من صحة البريد الإلكتروني
+
+  // تحويل الأرقام العربية المشرقية والمغربية إلى أرقام لاتينية (لوحة مفاتيح الجوال)
+  function normalizeDigits(value) {
+    return String(value == null ? '' : value)
+      .replace(/[٠-٩]/g, function(d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); })
+      .replace(/[۰-۹]/g, function(d) { return String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)); });
+  }
+
   function isValidEmail(email) {
     const emailRegex = /^[A-Za-z0-9._%+-]+@std\.moe\.om$/i;
     return emailRegex.test(email);
   }
-  
-  // التحقق من صحة رقم الهاتف
+
   function isValidPhone(phone) {
-    const phoneRegex = /^[0-9]{8}$/;
-    return phoneRegex.test(phone);
+    return /^[0-9]{8}$/.test(phone);
   }
-  
-  // عرض خطأ الحقل
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = String(text == null ? '' : text);
+    return div.innerHTML;
+  }
+
+  // طلب شبكي بمهلة قصوى حتى لا يبقى الزر معطّلًا إلى ما لا نهاية
+  async function fetchWithTimeout(url, options) {
+    const controller = ('AbortController' in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(function() { controller.abort(); }, REQUEST_TIMEOUT_MS) : null;
+    try {
+      const opts = Object.assign({}, options || {});
+      if (controller) opts.signal = controller.signal;
+      return await fetch(url, opts);
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
   function showFieldError(fieldId, message) {
     const field = document.getElementById(fieldId);
-    const errorDiv = document.getElementById(`${fieldId}-error`);
-    
+    const errorDiv = document.getElementById(fieldId + '-error');
     if (field && errorDiv) {
       field.classList.add('error');
+      field.setAttribute('aria-invalid', 'true');
       errorDiv.textContent = message;
       errorDiv.classList.add('show');
     }
   }
-  
-  // إخفاء خطأ الحقل
+
   function hideFieldError(fieldId) {
     const field = document.getElementById(fieldId);
-    const errorDiv = document.getElementById(`${fieldId}-error`);
-    
+    const errorDiv = document.getElementById(fieldId + '-error');
     if (field && errorDiv) {
       field.classList.remove('error');
+      field.removeAttribute('aria-invalid');
+      errorDiv.textContent = '';
       errorDiv.classList.remove('show');
     }
   }
-  
-  // إخفاء جميع أخطاء الحقول
+
+  const FORM_FIELDS = ['name', 'email', 'phone', 'governorate', 'wilayat', 'school'];
+
   function hideAllFieldErrors() {
-    const fields = ['name', 'email', 'phone', 'governorate', 'wilayat', 'school'];
-    fields.forEach(hideFieldError);
+    FORM_FIELDS.forEach(hideFieldError);
   }
-  
-  // التحقق من صحة النموذج
+
+  function fieldValue(fieldId) {
+    const field = document.getElementById(fieldId);
+    return field ? field.value : '';
+  }
+
   function validateForm() {
     hideAllFieldErrors();
-    let isValid = true;
-    
-    // التحقق من الاسم
-    const name = sanitizeInput(document.getElementById('name').value);
+    let firstInvalidId = null;
+    function fail(fieldId, message) {
+      showFieldError(fieldId, message);
+      if (!firstInvalidId) firstInvalidId = fieldId;
+    }
+
+    const name = sanitizeInput(fieldValue('name'));
     if (!name || name.length < 3) {
-      showFieldError('name', 'يرجى إدخال الاسم الثلاثي (3 أحرف على الأقل)');
-      isValid = false;
+      fail('name', 'يرجى إدخال الاسم الثلاثي (3 أحرف على الأقل)');
     }
-    
-    // التحقق من البريد الإلكتروني
-    const email = sanitizeInput(document.getElementById('email').value).toLowerCase();
+
+    const email = sanitizeInput(fieldValue('email')).replace(/\s/g, '').toLowerCase();
     if (!email) {
-      showFieldError('email', 'البريد الإلكتروني الوزاري إلزامي');
-      isValid = false;
+      fail('email', 'البريد الإلكتروني الوزاري إلزامي؛ فهو وسيلة دخول الطالب إلى الحصة');
     } else if (!isValidEmail(email)) {
-      showFieldError('email', 'يجب استخدام بريد الطالب الوزاري @std.moe.om');
-      isValid = false;
+      fail('email', 'يجب استخدام بريد الطالب الوزاري المنتهي بـ @std.moe.om');
     }
-    
-    // التحقق من رقم الهاتف
-    const phone = sanitizeInput(document.getElementById('phone').value);
+
+    const phone = normalizeDigits(sanitizeInput(fieldValue('phone'))).replace(/[\s-]/g, '');
     if (phone && !isValidPhone(phone)) {
-      showFieldError('phone', 'يرجى إدخال رقم هاتف صحيح (8 أرقام)');
-      isValid = false;
+      fail('phone', 'يرجى إدخال رقم هاتف صحيح (8 أرقام)');
     }
-    
-    // التحقق من المحافظة
-    const governorate = document.getElementById('governorate').value;
-    if (!governorate) {
-      showFieldError('governorate', 'يرجى اختيار المحافظة');
-      isValid = false;
+
+    if (!fieldValue('governorate')) {
+      fail('governorate', 'يرجى اختيار المحافظة');
     }
-    
-    // التحقق من الولاية
-    const wilayat = document.getElementById('wilayat').value;
-    if (!wilayat) {
-      showFieldError('wilayat', 'يرجى اختيار الولاية');
-      isValid = false;
+
+    if (!fieldValue('wilayat')) {
+      fail('wilayat', 'يرجى اختيار الولاية');
     }
-    
-    // التحقق من المدرسة
-    const school = sanitizeInput(document.getElementById('school').value);
+
+    const school = sanitizeInput(fieldValue('school'));
     if (!school || school.length < 3) {
-      showFieldError('school', 'يرجى إدخال اسم المدرسة (3 أحرف على الأقل)');
-      isValid = false;
+      fail('school', 'يرجى إدخال اسم المدرسة (3 أحرف على الأقل)');
     }
-    
-    return isValid;
+
+    if (firstInvalidId) {
+      const field = document.getElementById(firstInvalidId);
+      if (field) field.focus();
+      return false;
+    }
+    return true;
   }
-  
-  // تنسيق التاريخ
+
   function formatDate(dateString) {
     if (!dateString) return 'غير معروف';
-    try {
-      return new Date(dateString).toLocaleString('ar-SA', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
-    } catch {
-      return dateString;
-    }
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return String(dateString);
+    return date.toLocaleString('ar-SA', {
+      year: 'numeric', month: 'long', day: 'numeric',
+      hour: '2-digit', minute: '2-digit'
+    });
   }
-  
-  // عرض رسالة الحالة
-  function showStatusMessage(message, type = 'error') {
+
+  function showStatusMessage(message, type) {
     const statusDiv = document.getElementById('form-status');
+    if (!statusDiv) return;
+    if (statusTimer) clearTimeout(statusTimer);
     statusDiv.textContent = message;
-    statusDiv.className = 'status-message show ' + type;
-    
-    // إخفاء الرسالة بعد 5 ثواني
-    setTimeout(() => {
+    statusDiv.className = 'status-message show ' + (type || 'error');
+    statusTimer = setTimeout(function() {
       statusDiv.classList.remove('show');
-    }, 5000);
+    }, 8000);
   }
-  
+
   // ============================================
   // ربط المحافظة بالولاية
   // ============================================
   function setupGovernorateWilayatBinding() {
     const governorateSelect = document.getElementById('governorate');
     const wilayatSelect = document.getElementById('wilayat');
-    
+    if (!governorateSelect || !wilayatSelect) return;
+
     governorateSelect.addEventListener('change', function() {
       wilayatSelect.innerHTML = '<option value="">اختر الولاية...</option>';
       wilayatSelect.disabled = true;
       hideFieldError('wilayat');
-      
+      hideFieldError('governorate');
+
       if (!this.value || !OMAN_WILAYAT[this.value]) return;
-      
-      OMAN_WILAYAT[this.value].forEach(wilaya => {
+
+      OMAN_WILAYAT[this.value].forEach(function(wilaya) {
         const option = document.createElement('option');
         option.value = wilaya;
         option.textContent = wilaya;
         wilayatSelect.appendChild(option);
       });
-      
+
       wilayatSelect.disabled = false;
     });
   }
-  
+
+  // إخفاء خطأ الحقل فور بدء تصحيحه
+  function setupLiveErrorClearing() {
+    FORM_FIELDS.forEach(function(fieldId) {
+      const field = document.getElementById(fieldId);
+      if (!field) return;
+      field.addEventListener('input', function() { hideFieldError(fieldId); });
+      field.addEventListener('change', function() { hideFieldError(fieldId); });
+    });
+  }
+
   // ============================================
-  // اختبار الاتصال
+  // معالجة إرسال النموذج
   // ============================================
-  window.testScript = async function() {
-    const resultDiv = document.getElementById('test-result');
-    resultDiv.innerHTML = '<div class="loading"><div class="loading-spinner"></div><span>جاري اختبار الاتصال...</span></div>';
-    
-    try {
-      const response = await fetch(`${SCRIPT_URL}?action=test&t=${Date.now()}`, {
-        method: 'GET',
-        headers: { 'Accept': 'application/json' }
-      });
-      
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+  function setupFormSubmission() {
+    const form = document.getElementById('join-form');
+    if (!form) return;
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      if (!validateForm()) {
+        showStatusMessage('❌ يرجى تصحيح الأخطاء المحددة في النموذج', 'error');
+        return;
       }
-      
-      const data = await response.json();
-      
-      resultDiv.innerHTML = `
-        <div style="color: var(--success); font-weight: 700; margin-bottom: 0.5rem;">✅ اتصال ناجح!</div>
-        <div style="color: var(--text-muted); font-size: 0.85rem;">
-          <div>الحالة: ${data.status || 'نجح'}</div>
-          <div>الرسالة: ${data.message || 'متصل'}</div>
-          <div>الإصدار: ${data.version || 'غير معروف'}</div>
-          ${data.features ? '<div style="margin-top: 0.5rem; padding: 0.5rem; background: #ecfdf5; border-radius: 6px; color: #047857;">✅ البريد الوزاري إلزامي<br>✅ الهاتف اختياري في الواجهة</div>' : ''}
-        </div>
-      `;
-      return true;
-      
-    } catch (error) {
-      resultDiv.innerHTML = `
-        <div style="color: var(--error); font-weight: 700; margin-bottom: 0.5rem;">❌ فشل الاتصال!</div>
-        <div style="color: var(--text-muted); font-size: 0.85rem;">الخطأ: ${error.message}</div>
-      `;
-      return false;
-    }
-  };
-  
-  // ============================================
-  // معالجة النموذج
-  // ============================================
-  // ============================================
-  // إعادة تعيين النموذج
-  // ============================================
+
+      const submitBtn = document.getElementById('submit-btn');
+      const originalText = submitBtn.innerHTML;
+
+      isSubmitting = true;
+      submitBtn.innerHTML = '<span class="loading"><span class="loading-spinner"></span><span>جاري الإرسال...</span></span>';
+      submitBtn.disabled = true;
+      hideAllFieldErrors();
+
+      // مفاتيح البيانات كما هي تمامًا حتى لا تتأثر الخلفية
+      const formData = {
+        action: 'create',
+        name: sanitizeInput(fieldValue('name')),
+        email: sanitizeInput(fieldValue('email')).replace(/\s/g, '').toLowerCase(),
+        phone: normalizeDigits(sanitizeInput(fieldValue('phone'))).replace(/[\s-]/g, ''),
+        governorate: fieldValue('governorate'),
+        wilayat: fieldValue('wilayat'),
+        school: sanitizeInput(fieldValue('school')),
+        submitted_at: new Date().toISOString()
+      };
+
+      try {
+        const response = await fetchWithTimeout(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+          throw new Error('HTTP error! status: ' + response.status);
+        }
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          document.getElementById('form-container').style.display = 'none';
+          const successView = document.getElementById('success-view');
+          successView.classList.add('show');
+          successView.focus();
+          successView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          if (result.code === 'DUPLICATE_PHONE') {
+            showFieldError('phone', 'رقم الهاتف مسجل مسبقاً');
+          } else if (result.code === 'DUPLICATE_EMAIL') {
+            showFieldError('email', 'البريد الإلكتروني مسجل مسبقاً');
+          }
+          showStatusMessage('❌ ' + (result.message || 'حدث خطأ غير معروف، يرجى المحاولة مرة أخرى'), 'error');
+        }
+      } catch (error) {
+        console.error('Submission error:', error);
+        const timedOut = error && error.name === 'AbortError';
+        showStatusMessage(timedOut
+          ? '❌ استغرق الإرسال وقتًا طويلًا. تحقق من الاتصال ثم حاول مرة أخرى.'
+          : '❌ فشل الاتصال بالخادم. يرجى المحاولة مرة أخرى.', 'error');
+      } finally {
+        isSubmitting = false;
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
   window.resetForm = function() {
-    document.getElementById('join-form').reset();
-    document.getElementById('wilayat').disabled = true;
+    const form = document.getElementById('join-form');
+    if (form) form.reset();
+    const wilayat = document.getElementById('wilayat');
+    if (wilayat) wilayat.disabled = true;
     hideAllFieldErrors();
+    const statusDiv = document.getElementById('form-status');
+    if (statusDiv) statusDiv.classList.remove('show');
     document.getElementById('form-container').style.display = 'block';
     document.getElementById('success-view').classList.remove('show');
+    const nameField = document.getElementById('name');
+    if (nameField) nameField.focus();
   };
-  
+
   // ============================================
   // نافذة تسجيل الدخول
   // ============================================
   window.showAdminLogin = function() {
+    lastFocusedElement = document.activeElement;
     const modal = document.getElementById('login-modal');
     modal.classList.add('show');
     document.getElementById('admin-password').value = '';
     document.getElementById('login-error').classList.remove('show');
-    
-    setTimeout(() => {
+    setTimeout(function() {
       document.getElementById('admin-password').focus();
     }, 100);
   };
-  
+
   window.hideAdminLogin = function() {
     document.getElementById('login-modal').classList.remove('show');
+    if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+      lastFocusedElement.focus();
+    }
   };
-  
+
   function setupAdminLogin() {
     const form = document.getElementById('login-form');
-    
+    if (!form) return;
+
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
-      
+
       const password = document.getElementById('admin-password').value;
       const loginBtn = document.getElementById('login-btn');
       const errorDiv = document.getElementById('login-error');
-      
-      loginBtn.innerHTML = '<span class="loading"><div class="loading-spinner"></div><span>جاري التحقق...</span></span>';
+
+      loginBtn.innerHTML = '<span class="loading"><span class="loading-spinner"></span><span>جاري التحقق...</span></span>';
       loginBtn.disabled = true;
       errorDiv.classList.remove('show');
-      
+
       try {
-        const response = await fetch(`${SCRIPT_URL}?action=adminLogin&password=${encodeURIComponent(password)}&t=${Date.now()}`);
-        
+        const response = await fetchWithTimeout(SCRIPT_URL + '?action=adminLogin&password=' + encodeURIComponent(password) + '&t=' + Date.now());
+
         if (!response.ok) {
           throw new Error('فشل الاتصال بالخادم');
         }
-        
+
         const data = await response.json();
-        
+
         if (data.status === 'success' && data.authenticated) {
           adminPassword = password;
           hideAdminLogin();
@@ -1836,7 +825,6 @@
           document.getElementById('admin-password').value = '';
           document.getElementById('admin-password').focus();
         }
-        
       } catch (error) {
         console.error('Login error:', error);
         errorDiv.textContent = '❌ خطأ في الاتصال بالخادم';
@@ -1846,14 +834,20 @@
         loginBtn.disabled = false;
       }
     });
-    
+
     document.getElementById('login-modal').addEventListener('click', function(e) {
       if (e.target === this) {
         hideAdminLogin();
       }
     });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.getElementById('login-modal').classList.contains('show')) {
+        hideAdminLogin();
+      }
+    });
   }
-  
+
   // ============================================
   // لوحة التحكم
   // ============================================
@@ -1863,7 +857,7 @@
     updateDebugInfo();
     setTimeout(loadAllRecords, 500);
   }
-  
+
   window.logoutAdmin = function() {
     if (confirm('هل تريد تسجيل الخروج؟')) {
       adminPassword = null;
@@ -1872,93 +866,88 @@
       document.body.style.overflow = 'auto';
     }
   };
-  
+
   window.adminTestConnection = async function() {
     const resultDiv = document.getElementById('admin-result');
-    resultDiv.innerHTML = '<div class="loading"><div class="loading-spinner"></div><span>جاري الاختبار...</span></div>';
-    
+    resultDiv.innerHTML = '<span class="loading"><span class="loading-spinner"></span><span>جاري الاختبار...</span></span>';
+
     try {
-      const response = await fetch(`${SCRIPT_URL}?action=test&t=${Date.now()}`);
-      
+      const response = await fetchWithTimeout(SCRIPT_URL + '?action=test&t=' + Date.now());
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error('HTTP ' + response.status);
       }
-      
       const data = await response.json();
-      
-      resultDiv.innerHTML = `<div style="color: #10b981; font-weight: 600;">✅ متصل - ${data.message || 'نجح'}</div>`;
-      
+      resultDiv.innerHTML = '<span style="color:#4ade80;font-weight:700">✅ متصل - ' + escapeHtml(data.message || 'نجح') + '</span>';
     } catch (error) {
-      resultDiv.innerHTML = `<div style="color: #ef4444; font-weight: 600;">❌ خطأ - ${error.message}</div>`;
+      resultDiv.innerHTML = '<span style="color:#fca5a5;font-weight:700">❌ خطأ - ' + escapeHtml(error.message) + '</span>';
     }
   };
-  
+
   window.loadAllRecords = async function() {
     if (!adminPassword) {
       alert('يجب تسجيل الدخول أولاً');
       return;
     }
-    
+
     const resultDiv = document.getElementById('admin-result');
-    resultDiv.innerHTML = '<div class="loading"><div class="loading-spinner"></div><span>جاري جلب البيانات...</span></div>';
-    
+    resultDiv.innerHTML = '<span class="loading"><span class="loading-spinner"></span><span>جاري جلب البيانات...</span></span>';
+
     try {
-      const response = await fetch(`${SCRIPT_URL}?action=getAll&password=${encodeURIComponent(adminPassword)}&t=${Date.now()}`);
-      
+      const response = await fetchWithTimeout(SCRIPT_URL + '?action=getAll&password=' + encodeURIComponent(adminPassword) + '&t=' + Date.now());
       if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
+        throw new Error('HTTP ' + response.status);
       }
-      
+
       const data = await response.json();
-      
+
       if (data.code === 'UNAUTHORIZED') {
         alert('❌ كلمة المرور غير صحيحة. سيتم تسجيل الخروج.');
-        logoutAdmin();
+        adminPassword = null;
+        allRecords = [];
+        document.getElementById('admin-panel').classList.remove('show');
+        document.body.style.overflow = 'auto';
         return;
       }
-      
+
       if (data.status === 'success') {
         const count = data.count || 0;
         const remaining = Math.max(0, MAX_CAPACITY - count);
-        
+
         document.getElementById('total-count').textContent = count;
         document.getElementById('remaining-count').textContent = remaining;
-        
-        resultDiv.innerHTML = `<div style="color: #10b981; font-weight: 600;">✅ تم جلب ${count} طلب</div>`;
-        
-        allRecords = data.data || [];
+
+        resultDiv.innerHTML = '<span style="color:#4ade80;font-weight:700">✅ تم جلب ' + escapeHtml(count) + ' طلب</span>';
+
+        allRecords = Array.isArray(data.data) ? data.data : [];
         displayRecords(allRecords);
       } else {
-        resultDiv.innerHTML = `<div style="color: #ef4444; font-weight: 600;">❌ ${data.message}</div>`;
+        resultDiv.innerHTML = '<span style="color:#fca5a5;font-weight:700">❌ ' + escapeHtml(data.message || 'تعذّر جلب البيانات') + '</span>';
         displayRecords([]);
       }
-      
     } catch (error) {
       console.error('Load records error:', error);
-      resultDiv.innerHTML = `<div style="color: #ef4444; font-weight: 600;">❌ ${error.message}</div>`;
+      resultDiv.innerHTML = '<span style="color:#fca5a5;font-weight:700">❌ ' + escapeHtml(error.message) + '</span>';
       displayRecords([]);
     }
   };
-  
-  // ⭐ دالة displayRecords المحدثة لعرض البيانات من الأحدث إلى الأقدم
+
+  // عرض البيانات من الأحدث إلى الأقدم
   function displayRecords(records) {
     const list = document.getElementById('records-list');
-    
+
     if (!records || records.length === 0) {
-      list.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-icon">📭</div>
-          <div class="empty-text">لا توجد طلبات حتى الآن</div>
-        </div>
-      `;
+      list.innerHTML =
+        '<div class="empty-state">' +
+          '<div class="empty-icon" aria-hidden="true">📭</div>' +
+          '<div class="empty-text">لا توجد طلبات حتى الآن</div>' +
+        '</div>';
       return;
     }
-    
-    // ⭐ عكس ترتيب السجلات لعرض الأحدث أولاً
-    const sortedRecords = [...records].reverse();
-    
+
+    const sortedRecords = records.slice().reverse();
     let html = '';
-    sortedRecords.forEach((record, index) => {
+
+    sortedRecords.forEach(function(record) {
       const name = record['الاسم'] || record.name || 'غير معروف';
       const email = record['البريد الإلكتروني'] || record.email || 'لا يوجد';
       const phone = record['رقم الهاتف'] || record.phone || 'لا يوجد';
@@ -1966,85 +955,62 @@
       const wilayat = record['الولاية'] || record.wilayat || 'غير محدد';
       const school = record['المدرسة'] || record.school || 'غير محدد';
       const date = formatDate(record['تاريخ التسجيل'] || record.submitted_at);
-      
-      html += `
-        <div class="record-card">
-          <div class="record-header">
-            <div class="record-name">${escapeHtml(name)}</div>
-            <div class="record-badge">#${records.length - index}</div>
-          </div>
-          <div class="record-grid">
-            <div class="record-item">
-              <span class="record-icon">📧</span>
-              <span class="record-text">${escapeHtml(email)}</span>
-            </div>
-            <div class="record-item">
-              <span class="record-icon">📱</span>
-              <span class="record-text">${escapeHtml(phone)}</span>
-            </div>
-            <div class="record-item">
-              <span class="record-icon">🏛️</span>
-              <span class="record-text">${escapeHtml(governorate)}</span>
-            </div>
-            <div class="record-item">
-              <span class="record-icon">📍</span>
-              <span class="record-text">${escapeHtml(wilayat)}</span>
-            </div>
-            <div class="record-item">
-              <span class="record-icon">🏫</span>
-              <span class="record-text">${escapeHtml(school)}</span>
-            </div>
-            <div class="record-item">
-              <span class="record-icon">⏰</span>
-              <span class="record-text muted">${escapeHtml(date)}</span>
-            </div>
-          </div>
-        </div>
-      `;
+      const originalIndex = allRecords.indexOf(record);
+      const badge = originalIndex >= 0 ? originalIndex + 1 : '';
+
+      html +=
+        '<div class="record-card">' +
+          '<div class="record-header">' +
+            '<div class="record-name">' + escapeHtml(name) + '</div>' +
+            (badge ? '<div class="record-badge">#' + badge + '</div>' : '') +
+          '</div>' +
+          '<div class="record-grid">' +
+            '<div class="record-item"><span aria-hidden="true">📧</span><span class="record-text">' + escapeHtml(email) + '</span></div>' +
+            '<div class="record-item"><span aria-hidden="true">📱</span><span class="record-text">' + escapeHtml(phone) + '</span></div>' +
+            '<div class="record-item"><span aria-hidden="true">🏛️</span><span class="record-text">' + escapeHtml(governorate) + '</span></div>' +
+            '<div class="record-item"><span aria-hidden="true">📍</span><span class="record-text">' + escapeHtml(wilayat) + '</span></div>' +
+            '<div class="record-item"><span aria-hidden="true">🏫</span><span class="record-text">' + escapeHtml(school) + '</span></div>' +
+            '<div class="record-item"><span aria-hidden="true">⏰</span><span class="record-text muted">' + escapeHtml(date) + '</span></div>' +
+          '</div>' +
+        '</div>';
     });
-    
+
     list.innerHTML = html;
   }
-  
-  function escapeHtml(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
-  
+
   window.filterRecords = function() {
     const searchTerm = document.getElementById('search-input').value.toLowerCase();
     const filterGov = document.getElementById('filter-governorate').value;
-    
-    const filtered = allRecords.filter(record => {
+
+    const filtered = allRecords.filter(function(record) {
       const name = String(record['الاسم'] || record.name || '').toLowerCase();
       const email = String(record['البريد الإلكتروني'] || record.email || '').toLowerCase();
       const phone = String(record['رقم الهاتف'] || record.phone || '').toLowerCase();
-      const gov = record['المحافظة'] || record.governorate || '';
-      
-      const matchesSearch = !searchTerm || 
-        name.includes(searchTerm) || 
-        email.includes(searchTerm) || 
+      const gov = String(record['المحافظة'] || record.governorate || '');
+
+      const matchesSearch = !searchTerm ||
+        name.includes(searchTerm) ||
+        email.includes(searchTerm) ||
         phone.includes(searchTerm);
-      
+
       const matchesFilter = !filterGov || gov === filterGov;
-      
+
       return matchesSearch && matchesFilter;
     });
-    
+
     displayRecords(filtered);
   };
-  
+
   window.exportData = function() {
     if (!allRecords || allRecords.length === 0) {
       alert('لا توجد بيانات للتصدير');
       return;
     }
-    
+
     let csv = '\uFEFF';
     csv += 'الاسم,البريد الإلكتروني,رقم الهاتف,المحافظة,الولاية,المدرسة,تاريخ التسجيل\n';
-    
-    allRecords.forEach(record => {
+
+    allRecords.forEach(function(record) {
       const row = [
         record['الاسم'] || record.name || '',
         record['البريد الإلكتروني'] || record.email || '',
@@ -2053,44 +1019,49 @@
         record['الولاية'] || record.wilayat || '',
         record['المدرسة'] || record.school || '',
         record['تاريخ التسجيل'] || record.submitted_at || ''
-      ].map(field => `"${field.replace(/"/g, '""')}"`).join(',');
+      ].map(function(field) {
+        // تحويل آمن لأي نوع (رقم/تاريخ) ومنع تنفيذ الصيغ داخل ملفات CSV
+        let value = String(field == null ? '' : field);
+        if (/^[=+\-@\t\r]/.test(value)) value = "'" + value;
+        return '"' + value.replace(/"/g, '""') + '"';
+      }).join(',');
       csv += row + '\n';
     });
-    
+
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `طلبات_الانضمام_${new Date().toISOString().split('T')[0]}.csv`;
+    link.download = 'طلبات_الانضمام_' + new Date().toISOString().split('T')[0] + '.csv';
+    document.body.appendChild(link);
     link.click();
-    URL.revokeObjectURL(link.href);
+    link.remove();
+    setTimeout(function() { URL.revokeObjectURL(link.href); }, 1000);
   };
-  
+
   function updateDebugInfo() {
     const debugDiv = document.getElementById('debug-info');
-    debugDiv.textContent = `🔗 رابط السكربيت: ${SCRIPT_URL}
-🕒 وقت التحميل: ${new Date().toLocaleString('ar-SA')}
-🌐 الموقع: ${window.location.href}
-🔐 حالة الجلسة: ${adminPassword ? 'مسجل الدخول' : 'غير مسجل'}
-📊 السعة القصوى: ${MAX_CAPACITY}
-✅ الهاتف: اختياري في الواجهة
-✅ حقل المدرسة: إلزامي
-⭐ ترتيب العرض: من الأحدث إلى الأقدم`;
+    if (!debugDiv) return;
+    debugDiv.textContent =
+      '🕒 وقت التحميل: ' + new Date().toLocaleString('ar-SA') + '\n' +
+      '🌐 الموقع: ' + window.location.href + '\n' +
+      '🔐 حالة الجلسة: ' + (adminPassword ? 'مسجل الدخول' : 'غير مسجل') + '\n' +
+      '📊 السعة القصوى: ' + MAX_CAPACITY + '\n' +
+      '✅ البريد الوزاري @std.moe.om: إلزامي\n' +
+      '✅ الهاتف: اختياري في الواجهة\n' +
+      '✅ حقل المدرسة: إلزامي\n' +
+      '⭐ ترتيب العرض: من الأحدث إلى الأقدم';
   }
-  
+
   // ============================================
-  // التهيئة
+  // التهيئة: التسجيل مفتوح لطلبات الفصل الدراسي الثاني
   // ============================================
   function init() {
-    // باب التسجيل مغلق؛ لا تُهيّأ حقول التسجيل أو عملية الإرسال.
+    setupGovernorateWilayatBinding();
+    setupFormSubmission();
+    setupLiveErrorClearing();
     setupAdminLogin();
-    
-    // فحص الاتصال متاح عند الطلب لتقليل طلبات الشبكة.
-    
-    if (window.history.replaceState) {
-      window.history.replaceState(null, null, window.location.href);
-    }
   }
-  
+
   window.addEventListener('beforeunload', function(e) {
     if (isSubmitting) {
       e.preventDefault();
@@ -2098,13 +1069,12 @@
       return e.returnValue;
     }
   });
-  
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-  
 })();
 </script>
 
