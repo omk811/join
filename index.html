@@ -72,6 +72,9 @@ button,input,select{font-family:inherit}
 .guidelines-rule.capacity{border-color:#ecd88f;background:var(--gold-soft)}
 .guidelines-rule.capacity strong{color:#6b4e00}
 .guidelines-rule.capacity div span{color:#57451a}
+.seats-meter{height:10px;border-radius:999px;background:#eadfc0;overflow:hidden;margin-top:9px}
+.seats-meter-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--teal-700));transition:width .7s ease}
+.seats-note{font-size:.82rem;color:#6b5510;font-weight:700;margin-top:5px}
 
 /* ===== بطاقة النموذج ===== */
 .form-card{background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--teal-800);border-radius:var(--radius);padding:clamp(22px,4.5vw,38px);box-shadow:var(--shadow)}
@@ -258,7 +261,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     <div class="hero-facts" aria-label="ملخص الدروس">
       <span class="hero-fact">طوال <strong>العام الدراسي</strong></span>
       <span class="hero-fact">عبر <strong>Microsoft Teams</strong></span>
-      <span class="hero-fact"><strong>250</strong> مقعدًا فقط</span>
+      <span class="hero-fact" id="seats-chip" aria-live="polite">جاري حساب <strong>المقاعد المتبقية</strong>…</span>
     </div>
     <p class="hero-teacher">إشراف: الأستاذ خليل البلوشي</p>
   </div>
@@ -294,8 +297,12 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     <div class="guidelines-rule capacity">
       <span aria-hidden="true">🎟️</span>
       <div>
-        <strong>المقاعد محدودة بـ250 طالبًا فقط</strong>
-        <span>هذا هو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري، لذلك قد يُغلق استقبال الطلبات عند اكتمال العدد.</span>
+        <strong id="capacity-title">المقاعد محدودة بـ250 طالبًا فقط</strong>
+        <span id="capacity-text">هذا هو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري، لذلك قد يُغلق استقبال الطلبات عند اكتمال العدد.</span>
+        <div class="seats-meter" role="progressbar" id="seats-meter" aria-label="نسبة المقاعد المسجلة" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0">
+          <div class="seats-meter-fill" id="seats-meter-fill"></div>
+        </div>
+        <div class="seats-note" id="seats-note" aria-live="polite">جاري جلب عدد المقاعد المتبقية…</div>
       </div>
     </div>
   </section>
@@ -739,6 +746,71 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   }
 
   // ============================================
+  // المقاعد المتبقية: تُجلب من الخلفية وتُحسب من سعة 250
+  // ============================================
+  function seatWord(n) {
+    if (n === 1) return 'مقعد واحد';
+    if (n === 2) return 'مقعدان';
+    if (n >= 3 && n <= 10) return n + ' مقاعد';
+    return n + ' مقعدًا';
+  }
+
+  function renderSeats(registered) {
+    const safeRegistered = Math.max(0, Math.min(MAX_CAPACITY, registered));
+    const remaining = MAX_CAPACITY - safeRegistered;
+    const chip = document.getElementById('seats-chip');
+    const title = document.getElementById('capacity-title');
+    const text = document.getElementById('capacity-text');
+    const note = document.getElementById('seats-note');
+    const meter = document.getElementById('seats-meter');
+    const fill = document.getElementById('seats-meter-fill');
+    const submitBtn = document.getElementById('submit-btn');
+
+    if (fill) fill.style.width = (safeRegistered / MAX_CAPACITY * 100) + '%';
+    if (meter) meter.setAttribute('aria-valuenow', String(safeRegistered));
+
+    if (remaining > 0) {
+      if (chip) chip.innerHTML = 'المتبقي <strong>' + seatWord(remaining) + '</strong> من ' + MAX_CAPACITY;
+      if (title) title.textContent = 'المتبقي ' + seatWord(remaining) + ' من ' + MAX_CAPACITY;
+      if (note) note.textContent = 'سجّل ' + safeRegistered + ' طالبًا حتى الآن، والمتبقي ' + seatWord(remaining) + '.';
+      if (submitBtn && !isSubmitting && submitBtn.disabled) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>إرسال طلب الانضمام</span>';
+      }
+    } else {
+      if (chip) chip.innerHTML = '<strong>اكتمل العدد</strong> (' + MAX_CAPACITY + '/' + MAX_CAPACITY + ')';
+      if (title) title.textContent = 'اكتمل عدد المقاعد (' + MAX_CAPACITY + '/' + MAX_CAPACITY + ')';
+      if (text) text.textContent = 'بلغ عدد المسجلين السعة المسموح بها في حصة Microsoft Teams بالحساب الوزاري، فتوقف استقبال الطلبات.';
+      if (note) note.textContent = 'لا توجد مقاعد متبقية حاليًا.';
+      if (submitBtn && !isSubmitting) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>اكتمل العدد</span>';
+      }
+    }
+    return remaining;
+  }
+
+  async function loadSeatCount() {
+    try {
+      const response = await fetchWithTimeout(SCRIPT_URL + '?action=test&t=' + Date.now());
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      const registered = Number(
+        data.recordCount != null ? data.recordCount :
+        (data.count != null ? data.count : data.total)
+      );
+      if (!isFinite(registered) || registered < 0) throw new Error('no count');
+      renderSeats(registered);
+    } catch (error) {
+      // عند تعذّر الجلب لا نعرض رقمًا غير مؤكد، ونبقي الحد المعلن فقط
+      const chip = document.getElementById('seats-chip');
+      const note = document.getElementById('seats-note');
+      if (chip) chip.innerHTML = '<strong>' + MAX_CAPACITY + '</strong> مقعدًا فقط';
+      if (note) note.textContent = 'المقاعد محدودة بـ' + MAX_CAPACITY + ' طالبًا، وهو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري.';
+    }
+  }
+
+  // ============================================
   // ربط المحافظة بالولاية
   // ============================================
   function setupGovernorateWilayatBinding() {
@@ -856,6 +928,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
           successView.classList.add('show');
           successView.focus();
           successView.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          loadSeatCount();
         } else {
           if (result.code === 'DUPLICATE_PHONE') {
             showFieldError('phone', 'رقم الهاتف مسجل مسبقاً');
@@ -1184,6 +1257,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     setupPhoneEnglishDigits();
     setupSchoolGuard();
     setupAdminLogin();
+    loadSeatCount();
   }
 
   window.addEventListener('beforeunload', function(e) {
