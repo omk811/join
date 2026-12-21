@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="طلبات الانضمام إلى دروس الأونلاين في مادة اللغة العربية للصف الخامس – الفصل الدراسي الثاني، بإشراف الأستاذ خليل البلوشي. التسجيل مفتوح الآن.">
+<meta name="description" content="طلب دخول مجتمع الواتساب الخاص بالدروس المجانية في مادة اللغة العربية للصف الخامس طوال العام الدراسي، وتُقدَّم الدروس عبر Microsoft Teams بإشراف الأستاذ خليل البلوشي. المقاعد محدودة بـ250 طالبًا فقط.">
 <meta name="theme-color" content="#07332f">
-<meta property="og:title" content="طلبات دروس الأونلاين – الفصل الدراسي الثاني | الأستاذ خليل البلوشي">
-<meta property="og:description" content="التسجيل مفتوح لطلبة الصف الخامس في مادة اللغة العربية. البريد الوزاري للطالب ضروري للدخول إلى الحصة ومتابعتها والتفاعل فيها.">
+<meta property="og:title" content="طلب دخول مجتمع الواتساب للدروس المجانية | الأستاذ خليل البلوشي">
+<meta property="og:description" content="دروس مجانية في اللغة العربية للصف الخامس طوال العام الدراسي عبر Microsoft Teams. المقاعد محدودة بـ250 طالبًا فقط، والبريد الوزاري للطالب ضروري للدخول إلى الحصة ومتابعتها والتفاعل فيها.">
 <meta property="og:type" content="website">
-<title>طلبات دروس الأونلاين – الفصل الدراسي الثاني | الأستاذ خليل البلوشي</title>
+<title>طلب دخول مجتمع الواتساب للدروس المجانية | الأستاذ خليل البلوشي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307332f'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4a017' font-family='serif' font-weight='bold'%3E%D8%B6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +40,11 @@ button,input,select{font-family:inherit}
 .hero-lead{font-size:clamp(1rem,2.4vw,1.18rem);color:#e9f2ec;max-width:620px;margin:0 auto .8rem;line-height:1.95}
 .hero-teacher{font-size:.98rem;font-weight:700;color:#ffe9a8}
 .hero-teacher::before,.hero-teacher::after{content:"—";margin:0 .6rem;color:rgba(227,181,5,.7)}
+.hero-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:.4rem auto 1rem;max-width:620px}
+.hero-fact{background:rgba(255,253,247,.08);border:1px solid rgba(227,181,5,.45);color:#e9f2ec;border-radius:999px;padding:.45rem 1rem;font-size:.92rem;font-weight:700;line-height:1.7}
+.hero-fact strong{color:#ffe9a8;font-weight:900}
+.hero-badge{max-width:100%;line-height:1.7}
+.email-alert>div,.guidelines-head>div{min-width:0}
 
 /* ===== الحاوية ===== */
 .main-container{position:relative;z-index:2;max-width:720px;margin:-34px auto 0;padding:0 14px 40px;display:flex;flex-direction:column;align-items:stretch;gap:18px}
@@ -52,7 +57,7 @@ button,input,select{font-family:inherit}
 .email-alert strong{color:#4a3800}
 .email-alert .domain{direction:ltr;unicode-bidi:embed;font-weight:800;color:var(--teal-800)}
 
-/* ===== إرشادات القناة ===== */
+/* ===== إرشادات المجتمع ===== */
 .channel-guidelines{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3.5vw,28px);box-shadow:0 8px 26px rgba(7,51,47,.07)}
 .guidelines-head{display:flex;align-items:center;gap:13px;margin-bottom:12px}
 .guidelines-mark{width:52px;height:52px;flex:none;display:grid;place-items:center;background:var(--teal-900);color:var(--gold-bright);border-radius:15px;font-size:1.55rem;font-weight:900}
@@ -64,6 +69,9 @@ button,input,select{font-family:inherit}
 .guidelines-rule div{display:grid;gap:2px}
 .guidelines-rule strong{font-size:.94rem}
 .guidelines-rule div span{color:var(--muted);font-size:.88rem;line-height:1.85}
+.guidelines-rule.capacity{border-color:#ecd88f;background:var(--gold-soft)}
+.guidelines-rule.capacity strong{color:#6b4e00}
+.guidelines-rule.capacity div span{color:#57451a}
 
 /* ===== بطاقة النموذج ===== */
 .form-card{background:var(--ivory);border:1px solid var(--line);border-top:6px solid var(--teal-800);border-radius:var(--radius);padding:clamp(22px,4.5vw,38px);box-shadow:var(--shadow)}
@@ -181,14 +189,57 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
 .debug-content{padding:1rem;background:rgba(0,0,0,.32);border-radius:10px;font-size:.85rem;color:#ffe9a8;line-height:1.8;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 
 @media (max-width:600px){
-  .main-container{padding:0 10px 32px;gap:14px}
-  .email-alert{flex-direction:column;gap:10px}
+  body{line-height:1.7}
+  .hero{padding:28px 14px 58px}
+  .hero-badge{font-size:.85rem;padding:.35rem .85rem;text-align:center}
+  .hero h1{font-size:clamp(1.65rem,8.5vw,2.15rem);line-height:1.5}
+  .hero-lead{font-size:.98rem;line-height:1.9}
+  .hero-facts{gap:8px}
+  .hero-fact{flex:1 1 30%;min-width:98px;padding:.5rem .35rem;font-size:.83rem;text-align:center;border-radius:14px}
+  .hero-teacher{font-size:.92rem}
+  .main-container{margin-top:-30px;padding:0 10px 32px;gap:14px}
+  .email-alert{flex-direction:column;gap:10px;padding:16px}
   .email-alert-icon{width:46px;height:46px;font-size:1.25rem}
+  .channel-guidelines,.form-card{padding:18px 14px}
+  .guidelines-head{align-items:flex-start;gap:10px}
+  .guidelines-mark{width:44px;height:44px;font-size:1.3rem;border-radius:12px}
+  .guidelines-rule{padding:11px 12px;gap:9px}
+  .form-header{margin-bottom:1.2rem;padding-bottom:1rem}
+  .form-icon{width:56px;height:56px;font-size:1.55rem}
+  .form-group{margin-bottom:1rem}
+  .form-input{min-height:52px;padding:.8rem .9rem}
+  select.form-input{padding-left:2.6rem}
+  .submit-btn{min-height:56px;padding:.9rem 1rem;font-size:1.05rem}
+  .success-view{padding:24px 16px}
+  .success-icon{width:72px;height:72px;font-size:2.1rem}
+  .success-title{font-size:1.45rem}
+  .reset-btn{width:100%;min-height:52px}
+  .page-footer{font-size:.84rem;padding-inline:6px}
+  .admin-btn{min-height:44px}
+  .modal-overlay{padding:.6rem}
+  .modal-card{padding:1.4rem 1.1rem;max-height:92dvh;overflow-y:auto}
   .modal-actions{flex-direction:column}
   .admin-container{padding:1rem .7rem}
+  .admin-header{padding:1rem}
+  .admin-header-info h2{font-size:1.15rem}
+  .logout-btn{width:100%;min-height:48px}
+  .stat-card,.tools-card{padding:1.1rem}
+  .stat-value{font-size:2rem}
   .data-list,.data-controls{padding-inline:.8rem}
+  .data-controls{flex-direction:column}
+  .filter-select{width:100%}
+  .record-header{flex-direction:column;gap:.4rem}
+  .record-grid{grid-template-columns:1fr}
   .tools-grid{flex-direction:column}
-  .tool-btn{width:100%}
+  .tool-btn{width:100%;min-height:48px}
+}
+@media (max-width:380px){
+  .hero{padding-inline:10px}
+  .hero-fact{flex-basis:42%}
+  .main-container{padding-inline:8px}
+  .channel-guidelines,.form-card{padding-inline:12px}
+  .form-label{font-size:.92rem}
+  .hero-teacher::before,.hero-teacher::after{margin:0 .35rem}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
@@ -201,9 +252,14 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   <span class="hero-dhad" aria-hidden="true">ض</span>
   <span class="hero-dhad hero-dhad-2" aria-hidden="true">ض</span>
   <div class="hero-inner">
-    <p class="hero-badge"><span class="dot" aria-hidden="true"></span> التسجيل مفتوح الآن – الفصل الدراسي الثاني</p>
-    <h1>طلبات دروس الأونلاين<br><span class="gold">الفصل الدراسي الثاني</span></h1>
-    <p class="hero-lead">حصص مراجعة تعليمية عن بُعد لطلبة الصف الخامس في مادة اللغة العربية</p>
+    <p class="hero-badge"><span class="dot" aria-hidden="true"></span> التسجيل مفتوح الآن – المقاعد محدودة</p>
+    <h1>طلب دخول مجتمع الواتساب<br><span class="gold">للدروس المجانية</span></h1>
+    <p class="hero-lead">دروس مجانية في مادة اللغة العربية لطلبة الصف الخامس طوال العام الدراسي، تُقدَّم عبر Microsoft Teams، ومجتمع الواتساب لمتابعة إعلانات الدروس وتنظيمها</p>
+    <div class="hero-facts" aria-label="ملخص الدروس">
+      <span class="hero-fact">طوال <strong>العام الدراسي</strong></span>
+      <span class="hero-fact">عبر <strong>Microsoft Teams</strong></span>
+      <span class="hero-fact"><strong>250</strong> مقعدًا فقط</span>
+    </div>
     <p class="hero-teacher">إشراف: الأستاذ خليل البلوشي</p>
   </div>
 </header>
@@ -215,7 +271,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     <div class="email-alert-icon" aria-hidden="true">✉️</div>
     <div>
       <h2 id="email-alert-title">تنبيه مهم: البريد الوزاري للطالب ضروري</h2>
-      <p>حتى يتمكّن الطالب من <strong>الدخول إلى الحصة ومتابعتها والتفاعل فيها</strong>، لا بدّ من إدخال <strong>بريده الإلكتروني الوزاري الصحيح</strong> المنتهي بـ <span class="domain">@std.moe.om</span> في نموذج الطلب أدناه. يرجى التأكد من كتابته بدقة؛ فأي خطأ فيه قد يمنع الطالب من دخول الحصة.</p>
+      <p>حتى يتمكّن الطالب من <strong>الدخول إلى حصة Microsoft Teams ومتابعتها والتفاعل فيها</strong>، لا بدّ من إدخال <strong>بريده الإلكتروني الوزاري الصحيح</strong> المنتهي بـ <span class="domain">@std.moe.om</span> في نموذج الطلب أدناه. يرجى التأكد من كتابته بدقة؛ فأي خطأ فيه قد يمنع الطالب من دخول الحصة.</p>
     </div>
   </section>
 
@@ -224,26 +280,33 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       <span class="guidelines-mark" aria-hidden="true">ض</span>
       <div>
         <p class="eyebrow">قبل التسجيل</p>
-        <h2 id="guidelines-title">مرحبًا بك في قناة المراجعة</h2>
+        <h2 id="guidelines-title">مرحبًا بك في مجتمع الدروس المجانية</h2>
       </div>
     </div>
-    <p>هذه القناة مخصصة لطلبة الصف الخامس لحضور حصص المراجعة عن بُعد في مادة اللغة العربية خلال الفصل الدراسي الثاني، ومتابعة الشرح التعليمي.</p>
+    <p>هذا المجتمع مخصص لطلبة الصف الخامس المقبولين في الدروس المجانية لمادة اللغة العربية طوال العام الدراسي؛ لمتابعة إعلانات الدروس وتنظيمها، أما الدروس نفسها فتُقدَّم عبر Microsoft Teams.</p>
     <div class="guidelines-rule">
       <span aria-hidden="true">🔕</span>
       <div>
-        <strong>قناة تعليمية للإعلان والمتابعة فقط</strong>
-        <span>يُمنع الحوار والنقاش والدردشة داخل القناة، ويُرجى الالتزام بالتعليمات وتنظيم الحصص.</span>
+        <strong>مجتمع تعليمي للإعلان والمتابعة فقط</strong>
+        <span>يُمنع الحوار والنقاش والدردشة داخل المجتمع، ويُرجى الالتزام بالتعليمات وتنظيم الدروس.</span>
+      </div>
+    </div>
+    <div class="guidelines-rule capacity">
+      <span aria-hidden="true">🎟️</span>
+      <div>
+        <strong>المقاعد محدودة بـ250 طالبًا فقط</strong>
+        <span>هذا هو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري، لذلك قد يُغلق استقبال الطلبات عند اكتمال العدد.</span>
       </div>
     </div>
   </section>
 
-  <!-- نموذج طلب الانضمام: مفتوح لاستقبال طلبات الفصل الدراسي الثاني -->
+  <!-- نموذج طلب دخول مجتمع الواتساب للدروس المجانية طوال العام الدراسي -->
   <div id="form-container" class="form-card">
     <form id="join-form" novalidate>
       <div class="form-header">
         <div class="form-icon" aria-hidden="true">ض</div>
-        <h2 class="form-title">طلب الانضمام إلى دروس الأونلاين</h2>
-        <p class="form-desc">أدخل بيانات الطالب بدقة لإرسال طلب الانضمام إلى حصص المراجعة للفصل الدراسي الثاني</p>
+        <h2 class="form-title">طلب دخول مجتمع الواتساب</h2>
+        <p class="form-desc">أدخل بيانات الطالب بدقة لإرسال طلب دخول مجتمع الواتساب الخاص بالدروس المجانية طوال العام الدراسي عبر Microsoft Teams، والمقاعد محدودة بـ250 طالبًا فقط</p>
       </div>
 
       <div class="form-group">
@@ -284,7 +347,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
                title="رقم هاتف من 8 أرقام إنجليزية"
                placeholder="99123456" autocomplete="tel"
                aria-required="true" aria-describedby="phone-hint phone-error">
-        <p class="input-hint" id="phone-hint">رقم الهاتف <strong>إلزامي</strong>، واكتبه <strong>بأرقام إنجليزية</strong> (<span class="domain">0-9</span>) من 8 أرقام. إن كتبته بأرقام عربية فستُحوَّل تلقائيًا إلى أرقام إنجليزية.</p>
+        <p class="input-hint" id="phone-hint">رقم الهاتف <strong>إلزامي</strong>، واكتبه <strong>بأرقام إنجليزية</strong> (<span class="domain">0-9</span>) من 8 أرقام، وتأكد من صحته؛ فهو وسيلة التواصل بشأن طلب دخول مجتمع الواتساب. إن كتبته بأرقام عربية فستُحوَّل تلقائيًا إلى أرقام إنجليزية.</p>
         <div id="phone-error" class="field-error" role="alert"></div>
       </div>
 
@@ -350,12 +413,12 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   <div id="success-view" class="success-view" tabindex="-1" role="status">
     <div class="success-icon" aria-hidden="true">🎉</div>
     <h2 class="success-title">تم الإرسال بنجاح!</h2>
-    <p class="success-desc">تم استلام طلب الانضمام إلى دروس الأونلاين للفصل الدراسي الثاني.</p>
+    <p class="success-desc">تم استلام طلب دخول مجتمع الواتساب الخاص بالدروس المجانية طوال العام الدراسي.</p>
     <p class="success-email-note">📌 <strong>تذكير:</strong> سيحتاج الطالب إلى <strong>بريده الإلكتروني الوزاري</strong> الذي سجّل به للدخول إلى الحصة ومتابعتها والتفاعل فيها، فاحرص على الاحتفاظ به وتجهيزه قبل موعد الحصة.</p>
     <button type="button" onclick="resetForm()" class="reset-btn">📝 إرسال طلب آخر</button>
   </div>
 
-  <p class="page-footer"><span class="dhad" aria-hidden="true">ض</span> قناة الأستاذ خليل البلوشي – اللغة العربية للصف الخامس <span class="dhad" aria-hidden="true">ض</span></p>
+  <p class="page-footer"><span class="dhad" aria-hidden="true">ض</span> مجتمع واتساب الدروس المجانية – الأستاذ خليل البلوشي – اللغة العربية للصف الخامس <span class="dhad" aria-hidden="true">ض</span></p>
 
   <div class="admin-trigger">
     <button type="button" onclick="showAdminLogin()" class="admin-btn">
@@ -396,7 +459,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     <div class="admin-header">
       <div class="admin-header-info">
         <h2>🎛️ لوحة التحكم</h2>
-        <p>مرحباً بك في لوحة إدارة طلبات دروس الأونلاين – الفصل الدراسي الثاني</p>
+        <p>مرحباً بك في لوحة إدارة طلبات دخول مجتمع الواتساب للدروس المجانية</p>
       </div>
       <button type="button" onclick="logoutAdmin()" class="logout-btn">
         <span aria-hidden="true">🚪</span>
@@ -412,7 +475,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       </div>
       <div class="stat-card">
         <div class="stat-icon" aria-hidden="true">📋</div>
-        <div class="stat-label">المتبقي من 1870</div>
+        <div class="stat-label">المتبقي من 250</div>
         <div class="stat-value" id="remaining-count">—</div>
       </div>
       <div class="tools-card">
@@ -476,7 +539,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   // الإعدادات (وجهة الإرسال كما هي دون تغيير)
   // ============================================
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpnsPz48lcdp_PHjkrLjveajBRM5DEv5CyDIcusCSwpQuUpH-RnN-pF1qM8nCOsno9/exec';
-  const MAX_CAPACITY = 1870;
+  const MAX_CAPACITY = 250; // سعة حصة Microsoft Teams بالحساب الوزاري
   const REQUEST_TIMEOUT_MS = 30000;
 
   let isSubmitting = false;
@@ -1112,7 +1175,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   }
 
   // ============================================
-  // التهيئة: التسجيل مفتوح لطلبات الفصل الدراسي الثاني
+  // التهيئة: التسجيل مفتوح لطلبات دخول مجتمع الواتساب للدروس المجانية
   // ============================================
   function init() {
     setupGovernorateWilayatBinding();
