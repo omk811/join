@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="طلب دخول مجتمع الواتساب الخاص بالدروس المجانية في مادة اللغة العربية للصف الخامس طوال العام الدراسي، وتُقدَّم الدروس عبر Microsoft Teams بإشراف الأستاذ خليل البلوشي. المقاعد محدودة بـ250 طالبًا فقط.">
+<meta name="description" content="طلب دخول مجتمع الواتساب الخاص بالدروس المجانية في مادة اللغة العربية للصف الخامس طوال العام الدراسي، وتُقدَّم الدروس عبر Microsoft Teams بإشراف الأستاذ خليل البلوشي. المقاعد محدودة بـ50 طالبًا فقط.">
 <meta name="theme-color" content="#07332f">
 <meta property="og:title" content="طلب دخول مجتمع الواتساب للدروس المجانية | الأستاذ خليل البلوشي">
-<meta property="og:description" content="دروس مجانية في اللغة العربية للصف الخامس طوال العام الدراسي عبر Microsoft Teams. المقاعد محدودة بـ250 طالبًا فقط، والبريد الوزاري للطالب ضروري للدخول إلى الحصة ومتابعتها والتفاعل فيها.">
+<meta property="og:description" content="دروس مجانية في اللغة العربية للصف الخامس طوال العام الدراسي عبر Microsoft Teams. المقاعد محدودة بـ50 طالبًا فقط، والبريد الوزاري للطالب ضروري للدخول إلى الحصة ومتابعتها والتفاعل فيها.">
 <meta property="og:type" content="website">
 <title>طلب دخول مجتمع الواتساب للدروس المجانية | الأستاذ خليل البلوشي</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307332f'/%3E%3Ctext x='32' y='46' font-size='38' text-anchor='middle' fill='%23d4a017' font-family='serif' font-weight='bold'%3E%D8%B6%3C/text%3E%3C/svg%3E">
@@ -297,9 +297,9 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     <div class="guidelines-rule capacity">
       <span aria-hidden="true">🎟️</span>
       <div>
-        <strong id="capacity-title">المقاعد محدودة بـ250 طالبًا فقط</strong>
-        <span id="capacity-text">هذا هو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري، لذلك قد يُغلق استقبال الطلبات عند اكتمال العدد.</span>
-        <div class="seats-meter" role="progressbar" id="seats-meter" aria-label="نسبة المقاعد المسجلة" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0">
+        <strong id="capacity-title">المقاعد محدودة بـ50 طالبًا فقط</strong>
+        <span id="capacity-text">حرصًا على جودة المتابعة والتنظيم، ويُغلق استقبال الطلبات تلقائيًا عند اكتمال العدد.</span>
+        <div class="seats-meter" role="progressbar" id="seats-meter" aria-label="نسبة المقاعد المسجلة" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0">
           <div class="seats-meter-fill" id="seats-meter-fill"></div>
         </div>
         <div class="seats-note" id="seats-note" aria-live="polite">جاري جلب عدد المقاعد المتبقية…</div>
@@ -320,7 +320,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       <div class="form-header">
         <div class="form-icon" aria-hidden="true">ض</div>
         <h2 class="form-title">طلب دخول مجتمع الواتساب</h2>
-        <p class="form-desc">أدخل بيانات الطالب بدقة لإرسال طلب دخول مجتمع الواتساب الخاص بالدروس المجانية طوال العام الدراسي عبر Microsoft Teams، والمقاعد محدودة بـ250 طالبًا فقط</p>
+        <p class="form-desc">أدخل بيانات الطالب بدقة لإرسال طلب دخول مجتمع الواتساب الخاص بالدروس المجانية طوال العام الدراسي عبر Microsoft Teams، والمقاعد محدودة بـ50 طالبًا فقط</p>
       </div>
 
       <div class="form-group">
@@ -489,7 +489,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       </div>
       <div class="stat-card">
         <div class="stat-icon" aria-hidden="true">📋</div>
-        <div class="stat-label">المتبقي من 250</div>
+        <div class="stat-label">المتبقي من 50</div>
         <div class="stat-value" id="remaining-count">—</div>
       </div>
       <div class="tools-card">
@@ -553,7 +553,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   // الإعدادات (وجهة الإرسال كما هي دون تغيير)
   // ============================================
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzpnsPz48lcdp_PHjkrLjveajBRM5DEv5CyDIcusCSwpQuUpH-RnN-pF1qM8nCOsno9/exec';
-  const MAX_CAPACITY = 250; // سعة حصة Microsoft Teams بالحساب الوزاري
+  const MAX_CAPACITY = 50; // حد مجتمع الدروس الذي حدده الأستاذ خليل، ويتوقف التسجيل تلقائيًا عند بلوغه
   const REQUEST_TIMEOUT_MS = 30000;
 
   let isSubmitting = false;
@@ -753,7 +753,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
   }
 
   // ============================================
-  // المقاعد المتبقية: تُجلب من الخلفية وتُحسب من سعة 250
+  // المقاعد المتبقية: تُجلب من الخلفية وتُحسب من حد 50 طالبًا، ويُغلق التسجيل تلقائيًا عند اكتماله
   // ============================================
   function seatWord(n) {
     if (n === 1) return 'مقعد واحد';
@@ -762,9 +762,12 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     return n + ' مقعدًا';
   }
 
+  let seatsFull = true; // مغلق حتى يثبت وجود مقعد متبقٍّ
+
   function renderSeats(registered) {
     const safeRegistered = Math.max(0, Math.min(MAX_CAPACITY, registered));
     const remaining = MAX_CAPACITY - safeRegistered;
+    seatsFull = remaining <= 0;
     const chip = document.getElementById('seats-chip');
     const title = document.getElementById('capacity-title');
     const text = document.getElementById('capacity-text');
@@ -787,7 +790,7 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     } else {
       if (chip) chip.innerHTML = '<strong>اكتمل العدد</strong> (' + MAX_CAPACITY + '/' + MAX_CAPACITY + ')';
       if (title) title.textContent = 'اكتمل عدد المقاعد (' + MAX_CAPACITY + '/' + MAX_CAPACITY + ')';
-      if (text) text.textContent = 'بلغ عدد المسجلين السعة المسموح بها في حصة Microsoft Teams بالحساب الوزاري، فتوقف استقبال الطلبات.';
+      if (text) text.textContent = 'اكتمل عدد طلبة مجتمع الدروس، فتوقف استقبال طلبات الانضمام تلقائيًا.';
       if (note) note.textContent = 'لا توجد مقاعد متبقية حاليًا.';
       if (submitBtn && !isSubmitting) {
         submitBtn.disabled = true;
@@ -809,11 +812,17 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       if (!isFinite(registered) || registered < 0) throw new Error('no count');
       renderSeats(registered);
     } catch (error) {
-      // عند تعذّر الجلب لا نعرض رقمًا غير مؤكد، ونبقي الحد المعلن فقط
+      // عند تعذّر التحقق من العدد يُبقى التسجيل مغلقًا حتى لا يتجاوز الحد
+      seatsFull = true;
       const chip = document.getElementById('seats-chip');
       const note = document.getElementById('seats-note');
+      const submitBtn = document.getElementById('submit-btn');
       if (chip) chip.innerHTML = '<strong>' + MAX_CAPACITY + '</strong> مقعدًا فقط';
-      if (note) note.textContent = 'المقاعد محدودة بـ' + MAX_CAPACITY + ' طالبًا، وهو العدد المسموح به في حصة Microsoft Teams بالحساب الوزاري.';
+      if (note) note.textContent = 'المقاعد محدودة بـ' + MAX_CAPACITY + ' طالبًا حرصًا على جودة المتابعة والتنظيم، ويُغلق التسجيل تلقائيًا عند اكتمال العدد.';
+      if (submitBtn && !isSubmitting) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span>التسجيل مغلق حاليًا</span>';
+      }
     }
   }
 
@@ -890,6 +899,10 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
       if (isSubmitting) return;
+      if (seatsFull) {
+        showStatusMessage('اكتمل العدد، وتوقف استقبال طلبات الانضمام.', 'error');
+        return;
+      }
 
       if (!validateForm()) {
         showStatusMessage('❌ يرجى تصحيح الأخطاء المحددة في النموذج', 'error');
@@ -917,6 +930,17 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
       };
 
       try {
+        // إعادة تحقق لحظية قبل الإرسال حتى يتوقف التسجيل تلقائيًا عند بلوغ الحد
+        const countResponse = await fetchWithTimeout(SCRIPT_URL + '?action=test&t=' + Date.now());
+        if (!countResponse.ok) throw new Error('HTTP ' + countResponse.status);
+        const countData = await countResponse.json();
+        const currentCount = Number(countData.recordCount != null ? countData.recordCount : countData.count);
+        if (!isFinite(currentCount) || currentCount >= MAX_CAPACITY) {
+          if (isFinite(currentCount)) renderSeats(currentCount);
+          seatsFull = true;
+          showStatusMessage('اكتمل العدد، وتوقف استقبال طلبات الانضمام.', 'error');
+          return;
+        }
         const response = await fetchWithTimeout(SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -952,8 +976,8 @@ select.form-input:disabled{opacity:.55;cursor:not-allowed;background-color:#f3ef
           : '❌ فشل الاتصال بالخادم. يرجى المحاولة مرة أخرى.', 'error');
       } finally {
         isSubmitting = false;
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
+        submitBtn.innerHTML = seatsFull ? '<span>اكتمل العدد</span>' : originalText;
+        submitBtn.disabled = seatsFull;
       }
     });
   }
