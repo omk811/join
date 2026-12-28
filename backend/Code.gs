@@ -110,10 +110,26 @@ function doPost(e) {
     s.appendRow([safe(name), email, phone, governorate, wilayat, safe(school), new Date()]);
     keys.forEach(k => cache.put(k, '1', 60));
     cache.put(hourKey, String(hourCount + 1), 3600);
+    notifyOwner_(name, email, phone, governorate, wilayat, school, n + 1);
     return json_({status:'success', message:'تم استلام الطلب', recordCount:n + 1, remaining:Math.max(0, MAX_CAPACITY_ - n - 1)});
   } catch (_) {
     return json_({status:'error', message:'تعذر استلام الطلب، أعد المحاولة'});
   } finally {
     lock.releaseLock();
   }
+}
+
+function notifyOwner_(name, email, phone, governorate, wilayat, school, total) {
+  // تنبيه بريدي عند كل طلب جديد؛ الوجهة خاصية NOTIFY_EMAIL أو بريد مالك السكربت
+  try {
+    const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') ||
+      Session.getEffectiveUser().getEmail();
+    if (!to) return;
+    MailApp.sendEmail(to,
+      'طلب انضمام جديد لمجتمع الدروس (' + total + '/250)',
+      'وصل طلب دخول جديد لمجتمع واتساب الدروس المجانية:\n\n' +
+      'الاسم: ' + name + '\nالبريد الوزاري: ' + email + '\nالهاتف: ' + phone +
+      '\nالمحافظة: ' + governorate + ' - ' + wilayat + '\nالمدرسة: ' + school +
+      '\n\nالمسجلون الآن: ' + total + ' من 250، والمتبقي: ' + Math.max(0, MAX_CAPACITY_ - total));
+  } catch (_) { /* فشل التنبيه لا يلغي الطلب */ }
 }
