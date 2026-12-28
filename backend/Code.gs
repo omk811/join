@@ -9,7 +9,7 @@ const MAX_CAPACITY_ = 250;
 const SHEET_BASE_ = 85;
 const REMAINING_START_ = 13;
 function remaining_(n) { return Math.max(0, REMAINING_START_ - Math.max(0, n - SHEET_BASE_)); }
-const HEADERS_ = ['الاسم','البريد الإلكتروني','رقم الهاتف','المحافظة','الولاية','المدرسة','تاريخ التسجيل'];
+const HEADERS_ = ['id','name','governorate','wilayat','school','email','phone','submitted_at']; // بنية الجدول الفعلية
 const WILAYAT_ = {
   'مسقط':['مسقط','مطرح','بوشر','السيب','العامرات','قريات'],
   'ظفار':['صلالة','طاقة','مرباط','سدح','رخيوت','ضلكوت','مقشن','شليم وجزر الحلانيات','ثمريت','المزيونة'],
@@ -31,8 +31,8 @@ function sheet_() {
   // الورقة التي تحمل عناوين الطلبات، وإلا الورقة الأولى
   for (const s of ss.getSheets()) {
     if (s.getLastRow() < 1) continue;
-    const head = s.getRange(1, 1, 1, Math.min(7, s.getLastColumn())).getDisplayValues()[0];
-    if (head.join('|').includes('البريد') && head.join('|').includes('الهاتف')) return s;
+    const head = s.getRange(1, 1, 1, Math.min(8, s.getLastColumn())).getDisplayValues()[0];
+    if (head.join('|').includes('email') && head.join('|').includes('phone')) return s;
   }
   return ss.getSheets()[0];
 }
@@ -102,17 +102,17 @@ function doPost(e) {
     if (remaining_(n) <= 0) return json_({status:'error', code:'FULL', message:'اكتمل العدد'});
 
     if (n > 0) {
-      const rows = s.getRange(2, 1, n, 7).getDisplayValues();
+      const rows = s.getRange(2, 1, n, 8).getDisplayValues();
       for (const r of rows) {
-        if (String(r[1]).trim().toLowerCase() === email)
+        if (String(r[5]).trim().toLowerCase() === email)
           return json_({status:'error', code:'DUPLICATE_EMAIL', message:'البريد الإلكتروني مسجل مسبقاً'});
-        if (String(r[2]).replace(/[\s-]/g,'') === phone)
+        if (String(r[6]).replace(/[\s-]/g,'') === phone)
           return json_({status:'error', code:'DUPLICATE_PHONE', message:'رقم الهاتف مسجل مسبقاً'});
       }
     }
 
     const safe = v => (/^[=+\-@]/.test(v) ? "'" + v : v); // منع حقن الصيغ في الجدول
-    s.appendRow([safe(name), email, phone, governorate, wilayat, safe(school), new Date()]);
+    s.appendRow(['ID_' + Date.now() + '_' + Math.random().toString(36).slice(2, 11), safe(name), governorate, wilayat, safe(school), email, phone, new Date().toISOString()]);
     keys.forEach(k => cache.put(k, '1', 60));
     cache.put(hourKey, String(hourCount + 1), 3600);
     notifyOwner_(name, email, phone, governorate, wilayat, school, n + 1);
@@ -136,5 +136,17 @@ function notifyOwner_(name, email, phone, governorate, wilayat, school, total) {
       'الاسم: ' + name + '\nالبريد الوزاري: ' + email + '\nالهاتف: ' + phone +
       '\nالمحافظة: ' + governorate + ' - ' + wilayat + '\nالمدرسة: ' + school +
       '\n\nالمتبقي من المقاعد: ' + remaining_(total));
-  } catch (_) { /* فشل التنبيه لا يلغي الطلب */ }
+  } catch (err) {
+    // فشل التنبيه لا يلغي الطلب، لكنه يُسجل لتشخيصه
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const log = ss.getSheetByName('AdminLogs');
+      if (log) log.appendRow([new Date().toISOString(), 'NOTIFY_FAILED', String(err && err.message || err)]);
+    } catch (_) {}
+  }
+}
+
+function testNotify() {
+  // شغّلها مرة من المحرر للموافقة على صلاحية إرسال البريد واختبار التنبيه
+  notifyOwner_('اختبار', 'test@std.moe.om', '90000000', 'مسقط', 'بوشر', 'مدرسة اختبار', SHEET_BASE_);
 }
