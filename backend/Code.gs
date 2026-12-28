@@ -4,6 +4,11 @@
 // خاصية اختيارية في Script Properties: SHEET_ID لمعرف جدول الطلبات إن لم يكن السكربت مربوطًا بالجدول.
 
 const MAX_CAPACITY_ = 250;
+// العدد الفعلي في المجتمع 67 والمتبقي 13 (2026-12-28)، بينما صفوف الجدول 85؛
+// يُحسب المتبقي من هذه القاعدة وينقص مع كل طلب جديد حتى الإغلاق عند الصفر.
+const SHEET_BASE_ = 85;
+const REMAINING_START_ = 13;
+function remaining_(n) { return Math.max(0, REMAINING_START_ - Math.max(0, n - SHEET_BASE_)); }
 const HEADERS_ = ['الاسم','البريد الإلكتروني','رقم الهاتف','المحافظة','الولاية','المدرسة','تاريخ التسجيل'];
 const WILAYAT_ = {
   'مسقط':['مسقط','مطرح','بوشر','السيب','العامرات','قريات'],
@@ -41,7 +46,7 @@ function doGet(e) {
   if (action !== 'test') return json_({status:'error', message:'عملية غير متاحة'});
   try {
     const n = count_(sheet_());
-    return json_({status:'success', recordCount:n, remaining:Math.max(0, MAX_CAPACITY_ - n)});
+    return json_({status:'success', remaining:remaining_(n)});
   } catch (_) {
     return json_({status:'error', message:'تعذر قراءة العدد'});
   }
@@ -94,7 +99,7 @@ function doPost(e) {
 
     const s = sheet_();
     const n = count_(s);
-    if (n >= MAX_CAPACITY_) return json_({status:'error', code:'FULL', message:'اكتمل العدد'});
+    if (remaining_(n) <= 0) return json_({status:'error', code:'FULL', message:'اكتمل العدد'});
 
     if (n > 0) {
       const rows = s.getRange(2, 1, n, 7).getDisplayValues();
@@ -111,7 +116,7 @@ function doPost(e) {
     keys.forEach(k => cache.put(k, '1', 60));
     cache.put(hourKey, String(hourCount + 1), 3600);
     notifyOwner_(name, email, phone, governorate, wilayat, school, n + 1);
-    return json_({status:'success', message:'تم استلام الطلب', recordCount:n + 1, remaining:Math.max(0, MAX_CAPACITY_ - n - 1)});
+    return json_({status:'success', message:'تم استلام الطلب', remaining:remaining_(n + 1)});
   } catch (_) {
     return json_({status:'error', message:'تعذر استلام الطلب، أعد المحاولة'});
   } finally {
@@ -126,10 +131,10 @@ function notifyOwner_(name, email, phone, governorate, wilayat, school, total) {
       Session.getEffectiveUser().getEmail();
     if (!to) return;
     MailApp.sendEmail(to,
-      'طلب انضمام جديد لمجتمع الدروس (' + total + '/250)',
+      'طلب انضمام جديد لمجتمع الدروس (المتبقي ' + remaining_(total) + ')',
       'وصل طلب دخول جديد لمجتمع واتساب الدروس المجانية:\n\n' +
       'الاسم: ' + name + '\nالبريد الوزاري: ' + email + '\nالهاتف: ' + phone +
       '\nالمحافظة: ' + governorate + ' - ' + wilayat + '\nالمدرسة: ' + school +
-      '\n\nالمسجلون الآن: ' + total + ' من 250، والمتبقي: ' + Math.max(0, MAX_CAPACITY_ - total));
+      '\n\nالمتبقي من المقاعد: ' + remaining_(total));
   } catch (_) { /* فشل التنبيه لا يلغي الطلب */ }
 }
