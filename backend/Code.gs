@@ -127,9 +127,8 @@ function doPost(e) {
 function notifyOwner_(name, email, phone, governorate, wilayat, school, total) {
   // تنبيه بريدي عند كل طلب جديد؛ الوجهة خاصية NOTIFY_EMAIL أو بريد مالك السكربت
   try {
-    const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL') ||
-      Session.getEffectiveUser().getEmail();
-    if (!to) return;
+    const to = PropertiesService.getScriptProperties().getProperty('NOTIFY_EMAIL');
+    if (!to) throw Error('NOTIFY_EMAIL غير مضبوطة في Script Properties');
     MailApp.sendEmail(to,
       'طلب انضمام جديد لمجتمع الدروس (المتبقي ' + remaining_(total) + ')',
       'وصل طلب دخول جديد لمجتمع واتساب الدروس المجانية:\n\n' +
